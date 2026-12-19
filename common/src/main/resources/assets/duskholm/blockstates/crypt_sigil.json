@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "order=1,lit=false": {
+      "model": "duskholm:block/crypt_sigil_1"
+    },
+    "order=1,lit=true": {
+      "model": "duskholm:block/crypt_sigil_1_lit"
+    },
+    "order=2,lit=false": {
+      "model": "duskholm:block/crypt_sigil_2"
+    },
+    "order=2,lit=true": {
+      "model": "duskholm:block/crypt_sigil_2_lit"
+    },
+    "order=3,lit=false": {
+      "model": "duskholm:block/crypt_sigil_3"
+    },
+    "order=3,lit=true": {
+      "model": "duskholm:block/crypt_sigil_3_lit"
+    }
+  }
+}

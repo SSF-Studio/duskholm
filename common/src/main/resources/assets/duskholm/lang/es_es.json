@@ -178,5 +178,19 @@
   "advancement.duskholm.grave_bell.title": "Por quién doblan",
   "advancement.duskholm.grave_bell.description": "Encuentra la Campana de las tumbas en un cementerio hundido",
   "advancement.duskholm.legend.title": "Leyenda de Duskholm",
-  "advancement.duskholm.legend.description": "Derrota a los dos jefes y reúne todos los sellos estelares"
+  "advancement.duskholm.legend.description": "Derrota a los dos jefes y reúne todos los sellos estelares",
+  "block.duskholm.crypt_sigil": "Sigilo de la cripta",
+  "block.duskholm.crypt_plate": "Placa de la cripta",
+  "block.duskholm.crypt_gate": "Portón de la cripta",
+  "item.duskholm.veil_lantern": "Farol del velo",
+  "item.duskholm.crypt_custodian_spawn_egg": "Huevo generador de Custodio de la cripta",
+  "entity.duskholm.crypt_custodian": "Custodio de la cripta",
+  "tooltip.duskholm.veil_lantern": "Úsalo para ver en la oscuridad",
+  "seal.duskholm.crypt": "Sello estelar: Cripta Velada",
+  "advancement.duskholm.seal_crypt.title": "Bajo el velo",
+  "advancement.duskholm.seal_crypt.description": "Encuentra el sello de una Cripta Velada",
+  "advancement.duskholm.crypt_custodian.title": "Deber cumplido",
+  "advancement.duskholm.crypt_custodian.description": "Derrota al Custodio de la cripta",
+  "advancement.duskholm.crypt_relic.title": "Luz desde dentro",
+  "advancement.duskholm.crypt_relic.description": "Toma el Farol del velo del Custodio de la cripta"
 }

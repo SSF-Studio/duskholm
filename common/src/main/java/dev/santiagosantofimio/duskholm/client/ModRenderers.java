@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.client;
 
+import dev.santiagosantofimio.duskholm.client.model.CryptCustodianModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.client.model.PrismBeetleModel;
@@ -42,6 +43,7 @@ public final class ModRenderers {
 		creature(registrar, ModEntities.GLIMMERHEN, "glimmerhen", GlimmerhenModel::new, 0.3F, 1.0F);
 		creature(registrar, ModEntities.SHADE, "shade", ShadeModel::new, 0.4F, 1.0F);
 		creature(registrar, ModEntities.DUSK_SOVEREIGN, "dusk_sovereign", DuskSovereignModel::new, 1.2F, 1.6F);
+		creature(registrar, ModEntities.CRYPT_CUSTODIAN, "crypt_custodian", CryptCustodianModel::new, 1.0F, 1.0F);
 		creature(registrar, ModEntities.MIRE_MATRIARCH, "mire_matriarch", MireMatriarchModel::new, 1.4F, 1.15F);
 		creature(registrar, ModEntities.GLOOMHORN, "gloomhorn", GloomhornModel::new, 0.8F, 1.0F);
 		creature(registrar, ModEntities.MIRE_LURKER, "mire_lurker", MireLurkerModel::new, 0.5F, 1.0F);
@@ -95,6 +97,7 @@ public final class ModRenderers {
 			state.attackTime = entity.getAttackAnim(partialTick);
 			state.saddled = entity instanceof GloomhornEntity gloomhorn && gloomhorn.isSaddled();
 			state.buried = entity instanceof MireLurkerEntity lurker && lurker.isBuried();
+			state.slamming = entity instanceof dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity custodian && custodian.isSlamming();
 		}
 
 		@Override

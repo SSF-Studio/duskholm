@@ -144,6 +144,19 @@
           }
         ]
       }
+    },
+    "crypt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:star_seal",
+            "predicates": {
+              "minecraft:custom_data": "{duskholm_seal:\"crypt\"}"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -176,6 +189,9 @@
     ],
     [
       "fortress"
+    ],
+    [
+      "crypt"
     ]
   ],
   "parent": "duskholm:seal_ruins",
