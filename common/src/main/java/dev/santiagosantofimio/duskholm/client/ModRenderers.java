@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.client;
 
+import dev.santiagosantofimio.duskholm.client.model.CryptCustodianModel;
 import dev.santiagosantofimio.duskholm.client.model.LampSnailModel;
 import dev.santiagosantofimio.duskholm.client.model.MarshWispModel;
 import dev.santiagosantofimio.duskholm.client.model.PrismBeetleModel;
@@ -45,6 +46,7 @@ public final class ModRenderers {
 		});
 		creature(registrar, ModEntities.SHADE, "shade", ShadeModel::new, 0.4F, 1.0F);
 		creature(registrar, ModEntities.DUSK_SOVEREIGN, "dusk_sovereign", DuskSovereignModel::new, 1.2F, 1.6F);
+		creature(registrar, ModEntities.CRYPT_CUSTODIAN, "crypt_custodian", CryptCustodianModel::new, 1.0F, 1.0F);
 		creature(registrar, ModEntities.MIRE_MATRIARCH, "mire_matriarch", MireMatriarchModel::new, 1.4F, 1.15F);
 		registrar.renderer(ModEntities.MIRE_LURKER, dispatcher -> new CreatureRenderer<MireLurkerEntity, MireLurkerModel>(
 				dispatcher, new MireLurkerModel(), "mire_lurker", 0.6F, 1.0F) {

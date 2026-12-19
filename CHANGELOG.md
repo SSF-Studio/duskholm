@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.0
+
+- The Veiled Crypt: a large multi-room structure on the floor of the Veiled Hollows, with a trapped corridor, a puzzle room, a treasure room and a sealed boss chamber.
+- Crypt Plates fire shadow spikes at whoever steps on them, and re-arm after a few seconds.
+- Crypt Sigils: light the three sigils in numbered order to open the Crypt Gate. A wrong order resets them and hurts.
+- The Crypt Custodian, a mini boss with a ground slam and shades that join the fight when it is hurt.
+- The Veil Lantern, dropped only by the Custodian, gives night vision when used.
+- A Star Seal, three new advancements and config keys for the Custodian, the plates and the lantern.
+
 ## 1.3.0
 
 - A progression path in the advancements, from the first Dusk Shard to a final Legend of Duskholm challenge, with experience rewards.

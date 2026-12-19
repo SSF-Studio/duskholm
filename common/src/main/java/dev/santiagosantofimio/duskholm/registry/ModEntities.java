@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
 import dev.santiagosantofimio.duskholm.entity.LampSnailEntity;
 import dev.santiagosantofimio.duskholm.entity.MarshWispEntity;
 import dev.santiagosantofimio.duskholm.entity.PrismBeetleEntity;
@@ -31,6 +32,7 @@ public final class ModEntities {
 	public static Supplier<EntityType<MireMatriarchEntity>> MIRE_MATRIARCH;
 
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
+	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
 	public static Supplier<EntityType<MarshWispEntity>> MARSH_WISP;
 	public static Supplier<EntityType<LampSnailEntity>> LAMP_SNAIL;
@@ -59,6 +61,10 @@ public final class ModEntities {
 		MIRE_MATRIARCH = platform.registerEntityType("mire_matriarch", () -> EntityType.Builder
 				.of(MireMatriarchEntity::new, MobCategory.MONSTER).sized(2.2F, 1.6F).clientTrackingRange(10)
 				.build(DuskholmMod.id("mire_matriarch").toString()));
+		CRYPT_CUSTODIAN = platform.registerEntityType("crypt_custodian", () -> EntityType.Builder
+				.of(CryptCustodianEntity::new, MobCategory.MONSTER).sized(1.3F, 2.9F).clientTrackingRange(10)
+				.build(DuskholmMod.id("crypt_custodian").toString()));
+		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);
 		platform.registerAttributes(MIRE_MATRIARCH, MireMatriarchEntity::createAttributes);
 		DUSK_RAY = platform.registerEntityType("dusk_ray", () -> EntityType.Builder

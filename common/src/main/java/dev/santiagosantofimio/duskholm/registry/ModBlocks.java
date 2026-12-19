@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.block.CryptSigilBlock;
+import dev.santiagosantofimio.duskholm.block.CryptPlateBlock;
 import dev.santiagosantofimio.duskholm.block.SpectralLilyBlock;
 import dev.santiagosantofimio.duskholm.block.LanternVineBlock;
 import dev.santiagosantofimio.duskholm.block.GloamGrassBlock;
@@ -48,6 +50,10 @@ public final class ModBlocks {
 	public static Supplier<Block> HOLLOW_MOSS;
 	public static Supplier<Block> HOLLOW_FUNGUS;
 	public static Supplier<Block> RUNE_STONE;
+
+	public static Supplier<Block> CRYPT_SIGIL;
+	public static Supplier<Block> CRYPT_PLATE;
+	public static Supplier<Block> CRYPT_GATE;
 
 	private ModBlocks() {
 	}
@@ -111,6 +117,12 @@ public final class ModBlocks {
 				.instabreak().sound(SoundType.FUNGUS).lightLevel(state -> 9)));
 		RUNE_STONE = block("rune_stone", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_GRAY).strength(3.0F, 6.0F)
 				.requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(state -> 10)));
+		CRYPT_SIGIL = block("crypt_sigil", () -> new CryptSigilBlock(Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+				.strength(-1.0F, 3600000.0F).sound(SoundType.STONE).lightLevel(state -> state.getValue(CryptSigilBlock.LIT) ? 12 : 3)));
+		CRYPT_PLATE = block("crypt_plate", () -> new CryptPlateBlock(Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+				.strength(3.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+		CRYPT_GATE = block("crypt_gate", () -> new Block(Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+				.strength(-1.0F, 3600000.0F).sound(SoundType.STONE).lightLevel(state -> 5)));
 		DUSKITE_BLOCK = block("duskite_block", () -> new Block(Properties.of(Material.METAL, MaterialColor.COLOR_LIGHT_BLUE)
 				.strength(5.0F, 6.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 	}

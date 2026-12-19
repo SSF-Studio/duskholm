@@ -23,7 +23,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
 - Duskite ore, ingots, a full set of tools and armor, and the Sovereign upgrade.
 - Creatures: Glimmerhen, the rideable Gloomhorn, the Dusk Ray, the Prism Beetle, the Marsh Wisp, the Lamp Snail, and the hostile Shade and Mire Lurker, each with its own model and ability.
-- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures, each with its own loot, Star Seal and advancement.
+- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures and the Veiled Crypt, each with its own loot, Star Seal and advancement.
 - Small ruins with loot, the nest of the Mire Matriarch and a fortress guarded by the Dusk Sovereign boss.
 - Advancements, a JSON config and the `/duskholm` command.
 
@@ -65,6 +65,10 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | watcherFeatherSeconds | 12 | Slow falling from the Watcher's Feather |
 | graveBellSeconds | 10 | How long the Grave Bell reveals monsters |
 | graveBellRange | 24.0 | Reach of the Grave Bell, in blocks |
+| veilLanternSeconds | 30 | How long the Veil Lantern gives night vision |
+| custodianHealth | 160.0 | Health of the Crypt Custodian |
+| custodianDamage | 8.0 | Melee damage of the Crypt Custodian |
+| cryptPlateDamage | 4.0 | Damage of a Crypt Plate |
 
 ## Commands
 

@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
 import net.minecraft.world.item.WaterLilyBlockItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.effect.MobEffects;
@@ -93,6 +94,12 @@ public final class ModItems {
 	public static Supplier<Item> WATCHER_FEATHER;
 	public static Supplier<Item> GRAVE_BELL;
 
+	public static Supplier<Item> VEIL_LANTERN;
+	public static Supplier<Item> CRYPT_SIGIL;
+	public static Supplier<Item> CRYPT_PLATE;
+	public static Supplier<Item> CRYPT_GATE;
+	public static Supplier<Item> CRYPT_CUSTODIAN_SPAWN_EGG;
+
 	private ModItems() {
 	}
 
@@ -167,6 +174,12 @@ public final class ModItems {
 				() -> new WatcherFeatherItem(props().rarity(Rarity.RARE).stacksTo(1)));
 		GRAVE_BELL = item("grave_bell",
 				() -> new GraveBellItem(props().rarity(Rarity.RARE).stacksTo(1)));
+		VEIL_LANTERN = item("veil_lantern",
+				() -> new VeilLanternItem(props().rarity(Rarity.RARE).stacksTo(1)));
+		CRYPT_SIGIL = blockItem("crypt_sigil", ModBlocks.CRYPT_SIGIL);
+		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
+		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
+		CRYPT_CUSTODIAN_SPAWN_EGG = spawnEgg("crypt_custodian_spawn_egg", ModEntities.CRYPT_CUSTODIAN, 0x2B2F44, 0x8EA8FF);
 		MIRE_PEARL = item("mire_pearl", () -> new Item(props().rarity(Rarity.UNCOMMON).stacksTo(16).food(pearlEffects())));
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);
