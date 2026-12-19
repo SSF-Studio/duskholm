@@ -37,6 +37,10 @@ public final class DuskholmConfig {
 		DEFAULTS.put("watcherFeatherSeconds", 12);
 		DEFAULTS.put("graveBellSeconds", 10);
 		DEFAULTS.put("graveBellRange", 24.0);
+		DEFAULTS.put("veilLanternSeconds", 30);
+		DEFAULTS.put("custodianHealth", 160.0);
+		DEFAULTS.put("custodianDamage", 8.0);
+		DEFAULTS.put("cryptPlateDamage", 4.0);
 	}
 
 	private final Map<String, Number> values;
@@ -143,6 +147,22 @@ public final class DuskholmConfig {
 
 	public int graveBellTicks() {
 		return Math.max(1, values.get("graveBellSeconds").intValue()) * 20;
+	}
+
+	public int veilLanternTicks() {
+		return Math.max(1, values.get("veilLanternSeconds").intValue()) * 20;
+	}
+
+	public double custodianHealth() {
+		return Math.max(1.0, values.get("custodianHealth").doubleValue());
+	}
+
+	public double custodianDamage() {
+		return values.get("custodianDamage").doubleValue();
+	}
+
+	public double cryptPlateDamage() {
+		return Math.max(0.0, values.get("cryptPlateDamage").doubleValue());
 	}
 
 	public double graveBellRange() {

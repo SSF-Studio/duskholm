@@ -175,5 +175,19 @@
   "advancement.duskholm.grave_bell.title": "For Whom It Tolls",
   "advancement.duskholm.grave_bell.description": "Find the Grave Bell in a Sunken Graveyard",
   "advancement.duskholm.legend.title": "Legend of Duskholm",
-  "advancement.duskholm.legend.description": "Defeat both bosses and gather every Star Seal"
+  "advancement.duskholm.legend.description": "Defeat both bosses and gather every Star Seal",
+  "block.duskholm.crypt_sigil": "Crypt Sigil",
+  "block.duskholm.crypt_plate": "Crypt Plate",
+  "block.duskholm.crypt_gate": "Crypt Gate",
+  "item.duskholm.veil_lantern": "Veil Lantern",
+  "item.duskholm.crypt_custodian_spawn_egg": "Crypt Custodian Spawn Egg",
+  "entity.duskholm.crypt_custodian": "Crypt Custodian",
+  "tooltip.duskholm.veil_lantern": "Use it to see in the dark",
+  "seal.duskholm.crypt": "Star Seal: Veiled Crypt",
+  "advancement.duskholm.seal_crypt.title": "Beneath the Veil",
+  "advancement.duskholm.seal_crypt.description": "Find the Star Seal of a Veiled Crypt",
+  "advancement.duskholm.crypt_custodian.title": "Duty Ended",
+  "advancement.duskholm.crypt_custodian.description": "Defeat the Crypt Custodian",
+  "advancement.duskholm.crypt_relic.title": "Lit From Within",
+  "advancement.duskholm.crypt_relic.description": "Take the Veil Lantern from the Crypt Custodian"
 }

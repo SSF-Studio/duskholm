@@ -8,6 +8,8 @@ import dev.santiagosantofimio.duskholm.block.ConstellationPillarBlock;
 import dev.santiagosantofimio.duskholm.block.StarAltarBlock;
 import dev.santiagosantofimio.duskholm.block.GlowBloomBlock;
 import dev.santiagosantofimio.duskholm.block.MistGeyserBlock;
+import dev.santiagosantofimio.duskholm.block.CryptPlateBlock;
+import dev.santiagosantofimio.duskholm.block.CryptSigilBlock;
 import java.util.function.Supplier;
 import net.minecraft.util.valueproviders.UniformInt;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
@@ -53,6 +55,9 @@ public final class ModBlocks {
 	public static Supplier<Block> HOLLOW_MOSS;
 	public static Supplier<Block> HOLLOW_FUNGUS;
 	public static Supplier<Block> RUNE_STONE;
+	public static Supplier<Block> CRYPT_SIGIL;
+	public static Supplier<Block> CRYPT_PLATE;
+	public static Supplier<Block> CRYPT_GATE;
 
 	private ModBlocks() {
 	}
@@ -124,6 +129,12 @@ public final class ModBlocks {
 		MIST_GEYSER = block("mist_geyser", () -> new MistGeyserBlock(Properties.of()
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.0F, 6.0F).sound(SoundType.TUFF).lightLevel(state -> 9)
 				.requiresCorrectToolForDrops()));
+		CRYPT_SIGIL = block("crypt_sigil", () -> new CryptSigilBlock(Properties.of().mapColor(MapColor.DEEPSLATE)
+				.strength(-1.0F, 3600000.0F).sound(SoundType.DEEPSLATE_BRICKS).lightLevel(state -> state.getValue(CryptSigilBlock.LIT) ? 12 : 3)));
+		CRYPT_PLATE = block("crypt_plate", () -> new CryptPlateBlock(Properties.of().mapColor(MapColor.DEEPSLATE)
+				.strength(3.0F, 6.0F).sound(SoundType.DEEPSLATE_TILES).requiresCorrectToolForDrops()));
+		CRYPT_GATE = block("crypt_gate", () -> new Block(Properties.of().mapColor(MapColor.DEEPSLATE)
+				.strength(-1.0F, 3600000.0F).sound(SoundType.DEEPSLATE_BRICKS).lightLevel(state -> 5)));
 		DUSKITE_BLOCK = block("duskite_block", () -> new Block(Properties.of()
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0F, 6.0F).sound(SoundType.METAL)
 				.requiresCorrectToolForDrops()));

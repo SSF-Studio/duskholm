@@ -4,6 +4,7 @@ import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import dev.santiagosantofimio.duskholm.item.DuskiteTier;
 import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
 import dev.santiagosantofimio.duskholm.item.GraveBellItem;
+import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
 import dev.santiagosantofimio.duskholm.item.WatcherFeatherItem;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import java.util.ArrayList;
@@ -60,6 +61,11 @@ public final class ModItems {
 	public static Supplier<Item> SOVEREIGN_BOOTS;
 	public static Supplier<Item> MIRE_PEARL;
 	public static Supplier<Item> MIST_GEYSER;
+	public static Supplier<Item> VEIL_LANTERN;
+	public static Supplier<Item> CRYPT_SIGIL;
+	public static Supplier<Item> CRYPT_PLATE;
+	public static Supplier<Item> CRYPT_GATE;
+	public static Supplier<Item> CRYPT_CUSTODIAN_SPAWN_EGG;
 	public static Supplier<Item> MIRE_LURKER_SPAWN_EGG;
 	public static Supplier<Item> MIRE_MATRIARCH_SPAWN_EGG;
 	public static Supplier<Item> GLIMMERHEN_SPAWN_EGG;
@@ -168,6 +174,13 @@ public final class ModItems {
 				() -> new WatcherFeatherItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
 		GRAVE_BELL = item("grave_bell",
 				() -> new GraveBellItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		VEIL_LANTERN = item("veil_lantern",
+				() -> new VeilLanternItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		CRYPT_SIGIL = blockItem("crypt_sigil", ModBlocks.CRYPT_SIGIL);
+		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
+		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
+		CRYPT_CUSTODIAN_SPAWN_EGG = item("crypt_custodian_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.CRYPT_CUSTODIAN.get(), 0x2B2F44, 0x8EA8FF, new Item.Properties()));
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);

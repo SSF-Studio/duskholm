@@ -4,6 +4,7 @@ import dev.santiagosantofimio.duskholm.entity.LampSnailEntity;
 import dev.santiagosantofimio.duskholm.entity.MarshWispEntity;
 import dev.santiagosantofimio.duskholm.entity.PrismBeetleEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskRayEntity;
+import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.entity.DuskSovereignEntity;
 import dev.santiagosantofimio.duskholm.entity.GlimmerhenEntity;
@@ -31,6 +32,7 @@ public final class ModEntities {
 	public static Supplier<EntityType<MireMatriarchEntity>> MIRE_MATRIARCH;
 
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
+	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
 
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
 	public static Supplier<EntityType<MarshWispEntity>> MARSH_WISP;
@@ -60,6 +62,10 @@ public final class ModEntities {
 				.of(MireMatriarchEntity::new, MobCategory.MONSTER).sized(2.4F, 1.5F).clientTrackingRange(10)
 				.build(DuskholmMod.id("mire_matriarch").toString()));
 
+		CRYPT_CUSTODIAN = platform.registerEntityType("crypt_custodian", () -> EntityType.Builder
+				.of(CryptCustodianEntity::new, MobCategory.MONSTER).sized(1.3F, 2.9F).clientTrackingRange(10)
+				.build(DuskholmMod.id("crypt_custodian").toString()));
+		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);
 		platform.registerAttributes(MIRE_MATRIARCH, MireMatriarchEntity::createAttributes);
 		platform.registerSpawnPlacement(MIRE_LURKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

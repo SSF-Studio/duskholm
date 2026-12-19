@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "armed=true": {
+      "model": "duskholm:block/crypt_plate"
+    },
+    "armed=false": {
+      "model": "duskholm:block/crypt_plate_spent"
+    }
+  }
+}

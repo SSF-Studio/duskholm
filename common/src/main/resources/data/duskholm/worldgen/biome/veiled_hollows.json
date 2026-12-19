@@ -41,7 +41,8 @@
       "duskholm:hollow_pillar",
       "duskholm:bone_arch",
       "duskholm:hollow_obelisk",
-      "duskholm:hollow_fungus_patch"
+      "duskholm:hollow_fungus_patch",
+      "duskholm:hollow_crypt"
     ]
   ],
   "has_precipitation": false,

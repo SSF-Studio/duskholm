@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
 import dev.santiagosantofimio.duskholm.world.feature.HollowObeliskFeature;
+import dev.santiagosantofimio.duskholm.world.feature.HollowCryptFeature;
 import dev.santiagosantofimio.duskholm.world.feature.BoneArchFeature;
 import dev.santiagosantofimio.duskholm.world.feature.HollowPillarFeature;
 import dev.santiagosantofimio.duskholm.world.feature.MarshPoolFeature;
@@ -24,6 +25,7 @@ public final class ModFeatures {
 		Platforms.get().registerFeature("hollow_pillar", () -> new HollowPillarFeature(NoneFeatureConfiguration.CODEC));
 		Platforms.get().registerFeature("bone_arch", () -> new BoneArchFeature(NoneFeatureConfiguration.CODEC));
 		Platforms.get().registerFeature("hollow_obelisk", () -> new HollowObeliskFeature(NoneFeatureConfiguration.CODEC));
+		Platforms.get().registerFeature("hollow_crypt", () -> new HollowCryptFeature(NoneFeatureConfiguration.CODEC));
 		Platforms.get().registerFeature("gloam_willow", () -> new GloamWillowFeature(NoneFeatureConfiguration.CODEC));
 		Platforms.get().registerFeature("giant_glowcap", () -> new GiantGlowcapFeature(NoneFeatureConfiguration.CODEC));
 		Platforms.get().registerFeature("hanging_vines", () -> new HangingVinesFeature(NoneFeatureConfiguration.CODEC));

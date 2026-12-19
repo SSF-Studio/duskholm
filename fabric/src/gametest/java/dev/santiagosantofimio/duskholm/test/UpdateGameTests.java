@@ -7,6 +7,12 @@ import dev.santiagosantofimio.duskholm.entity.MireMatriarchEntity;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
 import dev.santiagosantofimio.duskholm.world.GeyserLaunch;
+import dev.santiagosantofimio.duskholm.block.CryptPlateBlock;
+import dev.santiagosantofimio.duskholm.block.CryptSigilBlock;
+import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
+import dev.santiagosantofimio.duskholm.registry.ModBlocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
@@ -173,7 +179,7 @@ public class UpdateGameTests implements FabricGameTest {
 	public void structureChestsGrantSealsAndRelics(GameTestHelper helper) {
 		ServerPlayer player = survivalPlayer(helper);
 		List<String> structures = List.of("ruins", "wanderer_camp", "watchtower", "lantern_shrine", "ruined_library",
-				"crystal_observatory", "sunken_graveyard", "stilt_hut", "matriarch_nest", "fortress");
+				"crystal_observatory", "sunken_graveyard", "stilt_hut", "matriarch_nest", "fortress", "crypt");
 		Set<Item> relics = new HashSet<>();
 		for (String structure : structures) {
 			LootTable table = helper.getLevel().getServer().reloadableRegistries()
@@ -231,10 +237,10 @@ public class UpdateGameTests implements FabricGameTest {
 		ServerPlayer player = survivalPlayer(helper);
 		List<Item> items = List.of(ModItems.DUSK_SHARD.get(), ModItems.STAR_ALTAR.get(), ModItems.CONSTELLATION_PILLAR.get(),
 				ModItems.DUSKITE_SWORD.get(), ModItems.MIRE_PEARL.get(), ModItems.SOVEREIGN_CORE.get(),
-				ModItems.WATCHER_FEATHER.get(), ModItems.GRAVE_BELL.get());
+				ModItems.WATCHER_FEATHER.get(), ModItems.GRAVE_BELL.get(), ModItems.VEIL_LANTERN.get());
 		items.forEach(item -> player.getInventory().add(new ItemStack(item)));
 		player.inventoryMenu.broadcastChanges();
-		for (String name : List.of("root", "altar", "pillars", "blade", "pearl", "core", "watcher_feather", "grave_bell")) {
+		for (String name : List.of("root", "altar", "pillars", "blade", "pearl", "core", "watcher_feather", "grave_bell", "crypt_relic")) {
 			assertAdvancement(helper, player, name);
 		}
 		for (String name : List.of("arrive", "wayfarer", "lurker", "legend", "rider")) {
@@ -242,6 +248,82 @@ public class UpdateGameTests implements FabricGameTest {
 			helper.assertTrue(advancement != null, "missing advancement " + name);
 			helper.assertTrue(!player.getAdvancements().getOrStartProgress(advancement).isDone(), "granted too early: " + name);
 		}
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void cryptSigilsOpenTheGateOnlyInOrder(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		ServerPlayer player = survivalPlayer(helper);
+		player.moveTo(helper.absoluteVec(new Vec3(3.5, 2.0, 1.5)));
+		List<BlockPos> sigils = List.of(helper.absolutePos(new BlockPos(2, 2, 1)), helper.absolutePos(new BlockPos(3, 2, 1)),
+				helper.absolutePos(new BlockPos(4, 2, 1)));
+		for (int index = 0; index < 3; index++) {
+			level.setBlock(sigils.get(index), ModBlocks.CRYPT_SIGIL.get().defaultBlockState()
+					.setValue(CryptSigilBlock.ORDER, index + 1), 3);
+		}
+		BlockPos gate = helper.absolutePos(new BlockPos(3, 2, 5));
+		level.setBlock(gate, ModBlocks.CRYPT_GATE.get().defaultBlockState(), 3);
+		press(level, player, sigils.get(0));
+		helper.assertTrue(level.getBlockState(sigils.get(0)).getValue(CryptSigilBlock.LIT), "the first sigil should light");
+		press(level, player, sigils.get(2));
+		for (BlockPos pos : sigils) {
+			helper.assertTrue(!level.getBlockState(pos).getValue(CryptSigilBlock.LIT), "a wrong order should reset");
+		}
+		press(level, player, sigils.get(0));
+		press(level, player, sigils.get(1));
+		helper.assertTrue(level.getBlockState(gate).is(ModBlocks.CRYPT_GATE.get()), "the gate opened too early");
+		press(level, player, sigils.get(2));
+		helper.assertTrue(level.getBlockState(gate).isAir(), "the gate should open once all sigils are lit");
+		helper.succeed();
+	}
+
+	private static void press(ServerLevel level, ServerPlayer player, BlockPos pos) {
+		level.getBlockState(pos).useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void cryptPlateHurtsOnceThenRearms(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		net.minecraft.world.entity.monster.Zombie player = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(2, 2, 2));
+		BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
+		BlockState armed = ModBlocks.CRYPT_PLATE.get().defaultBlockState();
+		level.setBlock(pos, armed, 3);
+		float health = player.getHealth();
+		armed.getBlock().stepOn(level, pos, armed, player);
+		helper.assertTrue(player.getHealth() < health, "the plate should hurt");
+		BlockState spent = level.getBlockState(pos);
+		helper.assertTrue(!spent.getValue(CryptPlateBlock.ARMED), "the plate should be spent");
+		health = player.getHealth();
+		spent.getBlock().stepOn(level, pos, spent, player);
+		helper.assertTrue(player.getHealth() == health, "a spent plate should not hurt");
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void veilLanternAndCustodianWork(GameTestHelper helper) {
+		ServerPlayer player = survivalPlayer(helper);
+		ItemStack stack = new ItemStack(ModItems.VEIL_LANTERN.get());
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		stack.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+		helper.assertTrue(player.hasEffect(MobEffects.NIGHT_VISION), "lantern should give night vision");
+		helper.assertTrue(player.getCooldowns().isOnCooldown(ModItems.VEIL_LANTERN.get()), "lantern should cool down");
+		CryptCustodianEntity custodian = helper.spawnWithNoFreeWill(ModEntities.CRYPT_CUSTODIAN.get(), new BlockPos(4, 2, 4));
+		helper.assertTrue(custodian.getMaxHealth() == 160.0F, "health " + custodian.getMaxHealth());
+		helper.succeed();
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void cryptTemplateAndLootLoad(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		StructureTemplate template = level.getStructureManager().get(DuskholmMod.id("crypt/main")).orElse(null);
+		helper.assertTrue(template != null, "crypt template missing");
+		helper.assertTrue(template.getSize().getX() == 31 && template.getSize().getZ() == 31, "unexpected size " + template.getSize());
+		for (String name : List.of("crypt", "crypt_treasure")) {
+			LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, DuskholmMod.id("chests/" + name)));
+			helper.assertTrue(table != LootTable.EMPTY, "missing loot " + name);
+		}
+		helper.assertTrue(level.getServer().getAdvancements().get(DuskholmMod.id("crypt_custodian")) != null, "missing advancement");
 		helper.succeed();
 	}
 }
