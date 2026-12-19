@@ -168,6 +168,19 @@
           }
         ]
       }
+    },
+    "seal_crypt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:star_seal",
+            "predicates": {
+              "minecraft:custom_data": "{duskholm_seal:\"crypt\"}"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -206,6 +219,9 @@
     ],
     [
       "seal_fortress"
+    ],
+    [
+      "seal_crypt"
     ]
   ],
   "parent": "duskholm:sovereign_set",
