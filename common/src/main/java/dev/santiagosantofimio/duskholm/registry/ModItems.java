@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.effect.MobEffects;
@@ -66,6 +67,11 @@ public final class ModItems {
 	public static Supplier<Item> SOVEREIGN_BOOTS;
 	public static Supplier<Item> MIRE_PEARL;
 	public static Supplier<Item> MIST_GEYSER;
+	public static Supplier<Item> VEIL_LANTERN;
+	public static Supplier<Item> CRYPT_SIGIL;
+	public static Supplier<Item> CRYPT_PLATE;
+	public static Supplier<Item> CRYPT_GATE;
+	public static Supplier<Item> CRYPT_CUSTODIAN_SPAWN_EGG;
 	public static Supplier<Item> MIRE_LURKER_SPAWN_EGG;
 	public static Supplier<Item> MIRE_MATRIARCH_SPAWN_EGG;
 
@@ -170,6 +176,12 @@ public final class ModItems {
 				() -> new GraveBellItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
 		MIRE_PEARL = item("mire_pearl",
 				() -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16).food(pearlEffects())));
+		VEIL_LANTERN = item("veil_lantern",
+				() -> new VeilLanternItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		CRYPT_SIGIL = blockItem("crypt_sigil", ModBlocks.CRYPT_SIGIL);
+		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
+		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
+		CRYPT_CUSTODIAN_SPAWN_EGG = egg("crypt_custodian_spawn_egg", ModEntities.CRYPT_CUSTODIAN, 0x2B2F44, 0x8EA8FF);
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);
