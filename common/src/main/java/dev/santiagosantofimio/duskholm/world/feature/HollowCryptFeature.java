@@ -42,7 +42,7 @@ public final class HollowCryptFeature implements Feature {
 			return false;
 		}
 		int originX = base.getX() & ~15;
-		int originZ = (base.getZ() & ~15) - 16;
+		int originZ = (base.getZ() & ~15) - 14;
 		if (!level.getChunk(originX >> 4, (originZ + 16) >> 4).getBlockEntitiesPos().isEmpty()) {
 			return false;
 		}
@@ -66,7 +66,7 @@ public final class HollowCryptFeature implements Feature {
 			return false;
 		}
 		buildFoundation(level, start);
-		buildRamp(level, start);
+		buildRamp(level, start, (base.getZ() & ~15) + 31);
 		return true;
 	}
 
@@ -95,13 +95,13 @@ public final class HollowCryptFeature implements Feature {
 		}
 	}
 
-	private void buildRamp(WorldGenLevel level, BlockPos start) {
+	private void buildRamp(WorldGenLevel level, BlockPos start, int maxZ) {
 		BlockState stone = ModBlocks.DUSK_STONE.get().defaultBlockState();
 		BlockState stairs = Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
 		for (int x = 14; x <= 16; x++) {
 			for (int step = 0; step <= MAX_RAMP; step++) {
 				BlockPos pos = start.offset(x, FLOOR_LAYER - step, SIZE + step);
-				if (pos.getY() < MIN_Y || !level.getBlockState(pos).isAir() && !level.getBlockState(pos).canBeReplaced()) {
+				if (pos.getZ() > maxZ || pos.getY() < MIN_Y || !level.getBlockState(pos).isAir() && !level.getBlockState(pos).canBeReplaced()) {
 					break;
 				}
 				setBlock(level, pos, stairs);
