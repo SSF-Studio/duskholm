@@ -22,12 +22,13 @@ public final class HollowCryptFeature extends Feature<NoneFeatureConfiguration> 
 	private static final int SIZE = 31;
 	private static final int SCAN_TOP = 120;
 	private static final int SCAN_BOTTOM = 30;
-	private static final int MAX_SPREAD = 4;
+	private static final int MAX_SPREAD = 20;
+	private static final int MIN_SOLID_POINTS = 4;
 	private static final int MAX_DEPTH = 20;
 	private static final int MAX_RAMP = 15;
 	private static final int FLOOR_LAYER = 2;
-	private static final int SPACING = 9;
-	private static final int SEPARATION = 4;
+	private static final int SPACING = 4;
+	private static final int SEPARATION = 3;
 	private static final int SALT = 14141414;
 
 	public HollowCryptFeature() {
@@ -50,17 +51,19 @@ public final class HollowCryptFeature extends Feature<NoneFeatureConfiguration> 
 		}
 		int lowest = Integer.MAX_VALUE;
 		int highest = Integer.MIN_VALUE;
+		int solidPoints = 0;
 		for (int dx = 3; dx < SIZE; dx += 12) {
 			for (int dz = 3; dz < SIZE; dz += 12) {
 				int floor = floorTop(level, originX + dx, originZ + dz);
 				if (floor < 0) {
-					return false;
+					continue;
 				}
+				solidPoints++;
 				lowest = Math.min(lowest, floor);
 				highest = Math.max(highest, floor);
 			}
 		}
-		if (highest - lowest > MAX_SPREAD) {
+		if (solidPoints < MIN_SOLID_POINTS || highest - lowest > MAX_SPREAD) {
 			return false;
 		}
 		BlockPos start = new BlockPos(originX, highest - FLOOR_LAYER, originZ);
