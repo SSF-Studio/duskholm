@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:veil_lantern"
+    },
+    "title": {
+      "translate": "advancement.duskholm.crypt_relic.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.crypt_relic.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:veil_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:crypt_custodian",
+  "rewards": {
+    "experience": 150
+  }
+}
