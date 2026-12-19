@@ -5,7 +5,7 @@
   "name": "Duskholm game tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["dev.santiagosantofimio.duskholm.test.AltarGameTests"]
+    "fabric-gametest": ["dev.santiagosantofimio.duskholm.test.AltarGameTests", "dev.santiagosantofimio.duskholm.test.CustodianGameTests"]
   },
   "depends": {
     "duskholm": "*",
