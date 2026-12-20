@@ -2,7 +2,7 @@
 
 ![Description](https://cdn.modrinth.com/data/cached_images/8af340f75bd0ff4e2a8206243d33eb0b20d7250c.jpeg)
 
-Duskholm adds a new dimension to Minecraft: a twilight realm of floating islands above a low sea of mist. Raise a Star Altar, wait for night and cross over. On the other side wait glowing forests, crystal plains and haunted swamps, strange creatures, ruins full of loot, duskite gear and the Dusk Sovereign in its fortress.
+Duskholm adds a new dimension to Minecraft: a twilight realm of floating islands above a low sea of mist. Raise a Star Altar, wait for night and cross over. On the other side wait glowing forests, crystal plains and haunted swamps, strange creatures, ruins full of loot, a trapped crypt, duskite gear and the Dusk Sovereign in its fortress.
 
 ![Getting there](https://cdn.modrinth.com/data/cached_images/b1a1f18b2fcfad70b2d2ee387df929b1d932b7c8.jpeg)
 
@@ -24,7 +24,9 @@ The altar you arrive at stays charged, so you can always go back.
 - **Gloaming Grove:** Duskwood trees, giant glowcaps and glow blooms. Look for the Lantern Shrine and the Watchtower.
 - **Crystal Plain:** Open ground broken by crystal spires, with the Crystal Observatory and the Ruined Library.
 - **Spectral Swamp:** Ghost trees and marsh pools hide the Stilt Hut, the Sunken Graveyard and the nest of the Mire Matriarch.
-- **Veiled Hollows:** Below the mist: glowing fungus, stone pillars, bone arches and rune obelisks, with more duskite and more Shades. Mist Geysers lift you back to the islands.
+- **Veiled Hollows:** Below the mist: glowing fungus, stone pillars, bone arches and rune obelisks, with more duskite and more Shades. Mist Geysers lift you back to the islands. On its floor lies the Veiled Crypt.
+
+The **Veiled Crypt** is a large dungeon with a trapped corridor, a puzzle room where three sigils must be lit in order, a treasure room and a sealed boss chamber.
 
 You will also come across Wanderer Camps, ancient ruins and the fortress of the Dusk Sovereign.
 
@@ -41,6 +43,7 @@ Every creature has its own model, texture and sounds.
 - **Shade:** Blinks behind you when you look away.
 - **Mire Lurker:** Hides in the swamp mud, lures you in and ambushes.
 - **Mire Matriarch** (mini boss): Drags you with her tongue. Drops Mire Pearls, which grant water breathing and night vision.
+- **Crypt Custodian** (mini boss): Guards the Veiled Crypt. Slams the ground and calls Shades when hurt. Drops the Veil Lantern, a relic that gives night vision.
 - **Dusk Sovereign** (boss): Drops 4 Sovereign Cores. Each one upgrades a duskite armor piece and keeps its enchantments. The full set removes fall damage and grants night vision.
 
 ![Features](https://cdn.modrinth.com/data/cached_images/ee16345643f7c86a0256f0f67e2f81733b95b5a5.jpeg)
@@ -58,7 +61,7 @@ Every creature has its own model, texture and sounds.
 2. On Fabric, also install Fabric API. There are no other dependencies.
 3. Drop the jar into the `mods` folder of your game and of your server. It is needed on both.
 
-On 1.16.5, which has no amethyst, quartz replaces it, the pillar uses 1 lapis block over 2 quartz blocks and there are no Veiled Hollows.
+On 1.16.5, which has no amethyst, quartz replaces it, the pillar uses 1 lapis block over 2 quartz blocks, there are no Veiled Hollows and the crypt is built on the islands instead.
 
 **En español:** Duskholm añade un reino crepuscular de islas flotantes. Se entra de noche con el Altar Estelar y cuatro Pilares de Constelación. Tiene biomas, estructuras, criaturas propias, equipo de duskita y dos jefes, con todos los textos en español. Se instala en cliente y servidor.
 
