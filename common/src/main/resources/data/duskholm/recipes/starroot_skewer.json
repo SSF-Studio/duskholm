@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "duskholm:starroot"
+    },
+    {
+      "item": "duskholm:starroot"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "duskholm:glow_bloom"
+    }
+  ],
+  "result": {
+    "item": "duskholm:starroot_skewer",
+    "count": 1
+  }
+}

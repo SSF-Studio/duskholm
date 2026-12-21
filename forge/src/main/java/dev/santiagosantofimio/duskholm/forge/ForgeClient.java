@@ -27,6 +27,8 @@ final class ForgeClient {
 		event.enqueueWork(() -> {
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.DUSKWOOD_LEAVES.get(), RenderType.cutoutMipped());
 			ItemBlockRenderTypes.setRenderLayer(ModBlocks.GLOW_BLOOM.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(ModBlocks.STARROOT_CROP.get(), RenderType.cutout());
+			ItemBlockRenderTypes.setRenderLayer(ModBlocks.DUSKGRAIN_CROP.get(), RenderType.cutout());
 		});
 	}
 
