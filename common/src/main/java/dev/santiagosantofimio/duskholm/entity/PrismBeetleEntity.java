@@ -67,7 +67,7 @@ public class PrismBeetleEntity extends PathfinderMob {
 	@Override
 	public boolean hurtServer(ServerLevel serverWorld, DamageSource source, float amount) {
 		if (source.is(DamageTypeTags.IS_PROJECTILE)) {
-			playSound(SoundEvents.AMETHYST_BLOCK_HIT, 1.5F, 1.4F);
+			playSound(SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow(), 1.5F, 1.4F);
 			return false;
 		}
 		float taken = isCurled() ? amount * SHELL_PROTECTION : amount;
@@ -99,7 +99,7 @@ public class PrismBeetleEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.AMETHYST_BLOCK_BREAK;
+		return SoundEvents.AMETHYST_BLOCK.breakSound().orElseThrow().value();
 	}
 
 	@Override

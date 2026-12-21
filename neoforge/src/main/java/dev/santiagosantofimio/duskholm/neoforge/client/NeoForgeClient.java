@@ -7,24 +7,24 @@ import java.util.function.Supplier;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
-@EventBusSubscriber(modid = DuskholmMod.MOD_ID, value = Dist.CLIENT)
 public final class NeoForgeClient {
 
 	private NeoForgeClient() {
 	}
 
-	@SubscribeEvent
-	public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+	@SuppressWarnings("unchecked")
+	public static void register(IEventBus modEventBus) {
+		DependentDeferredRegister.EntityRenderers renderers = DependentDeferredRegister.createEntityRenderers(DuskholmMod.MOD_ID);
 		ModRenderers.register(new ClientRegistrar() {
 			@Override
 			public <T extends Entity> void renderer(Supplier<EntityType<T>> type, EntityRendererProvider<T> provider) {
-				event.registerEntityRenderer(type.get(), provider);
+				renderers.registerRenderer((DeferredHolder<EntityType<?>, ? extends EntityType<? extends T>>) type, provider);
 			}
 		});
+		renderers.register(modEventBus);
 	}
 }

@@ -79,7 +79,7 @@ public class MarshWispEntity extends Mob {
 	}
 
 	@Override
-	protected void checkFallDamage(double distance, boolean onGround, BlockState state, BlockPos pos) {
+	protected void checkFallDamage(boolean onGround, BlockState state, BlockPos pos) {
 	}
 
 	@Override

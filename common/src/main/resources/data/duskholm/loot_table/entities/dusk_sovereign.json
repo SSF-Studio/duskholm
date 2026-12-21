@@ -20,16 +20,14 @@
           "type": "minecraft:item",
           "name": "duskholm:duskite_ingot",
           "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 8.0,
-                "max": 14.0
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 8.0,
+              "max": 14.0
             }
-          ]
+          }
         }
       ]
     },
@@ -41,16 +39,14 @@
           "type": "minecraft:item",
           "name": "duskholm:dusk_shard",
           "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 6.0
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3.0,
+              "max": 6.0
             }
-          ]
+          }
         }
       ]
     },
@@ -62,16 +58,14 @@
           "type": "minecraft:item",
           "name": "minecraft:diamond",
           "weight": 1,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 4.0
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2.0,
+              "max": 4.0
             }
-          ]
+          }
         }
       ]
     },
@@ -82,12 +76,10 @@
         {
           "type": "minecraft:item",
           "name": "duskholm:sovereign_core",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 4
-            }
-          ]
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 4
+          }
         }
       ]
     }

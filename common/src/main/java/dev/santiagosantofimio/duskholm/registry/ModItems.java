@@ -1,7 +1,8 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.component.Consumable;
@@ -101,6 +102,13 @@ public final class ModItems {
 	public static Supplier<Item> STAR_SEAL;
 	public static Supplier<Item> WATCHER_FEATHER;
 	public static Supplier<Item> GRAVE_BELL;
+	public static Supplier<Item> STARROOT;
+	public static Supplier<Item> DUSKGRAIN;
+	public static Supplier<Item> DUSKGRAIN_SEEDS;
+	public static Supplier<Item> STARROOT_SKEWER;
+	public static Supplier<Item> DUSKGRAIN_LOAF;
+	public static Supplier<Item> ROASTED_STARROOT;
+	public static Supplier<Item> DUSK_PEDDLER_SPAWN_EGG;
 
 	private ModItems() {
 	}
@@ -131,6 +139,15 @@ public final class ModItems {
 	private static Consumable pearlEffects() {
 		return Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
 				new MobEffectInstance(MobEffects.WATER_BREATHING, 3600), new MobEffectInstance(MobEffects.NIGHT_VISION, 3600)))).build();
+	}
+
+	private static FoodProperties food(int nutrition, float saturation) {
+		return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
+	}
+
+	private static Consumable skewerEffects() {
+		return Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(
+				new MobEffectInstance(MobEffects.NIGHT_VISION, DuskholmConfig.get().skewerNightVisionTicks()))).build();
 	}
 
 	public static void register() {
@@ -174,11 +191,19 @@ public final class ModItems {
 				.food(new FoodProperties.Builder().alwaysEdible().build(), pearlEffects())));
 		VEIL_LANTERN = item("veil_lantern",
 				properties -> new VeilLanternItem(properties.rarity(Rarity.RARE).stacksTo(1)));
+		STARROOT = item("starroot", properties -> new BlockItem(ModBlocks.STARROOT_CROP.get(), properties.useItemDescriptionPrefix().food(food(3, 0.4F))));
+		DUSKGRAIN = item("duskgrain", properties -> new Item(properties));
+		DUSKGRAIN_SEEDS = item("duskgrain_seeds", properties -> new BlockItem(ModBlocks.DUSKGRAIN_CROP.get(), properties.useItemDescriptionPrefix()));
+		STARROOT_SKEWER = item("starroot_skewer", properties -> new Item(properties.food(food(7, 0.8F), skewerEffects())));
+		DUSKGRAIN_LOAF = item("duskgrain_loaf", properties -> new Item(properties.food(food(6, 0.6F))));
+		ROASTED_STARROOT = item("roasted_starroot", properties -> new Item(properties.food(food(6, 0.8F))));
+		DUSK_PEDDLER_SPAWN_EGG = item("dusk_peddler_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.DUSK_PEDDLER.get())));
 		CRYPT_SIGIL = blockItem("crypt_sigil", ModBlocks.CRYPT_SIGIL);
 		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
 		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
 		CRYPT_CUSTODIAN_SPAWN_EGG = item("crypt_custodian_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.CRYPT_CUSTODIAN.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.CRYPT_CUSTODIAN.get())));
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);
@@ -196,26 +221,26 @@ public final class ModItems {
 		HOLLOW_FUNGUS = blockItem("hollow_fungus", ModBlocks.HOLLOW_FUNGUS);
 		RUNE_STONE = blockItem("rune_stone", ModBlocks.RUNE_STONE);
 		SPECTRAL_LILY = item("spectral_lily",
-				properties -> new PlaceOnWaterBlockItem(ModBlocks.SPECTRAL_LILY.get(), properties.useBlockDescriptionPrefix()));
+				properties -> new PlaceOnFluidBlockItem(ModBlocks.SPECTRAL_LILY.get(), properties.useBlockDescriptionPrefix()));
 		DUSK_RAY_SPAWN_EGG = item("dusk_ray_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.DUSK_RAY.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.DUSK_RAY.get())));
 		PRISM_BEETLE_SPAWN_EGG = item("prism_beetle_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.PRISM_BEETLE.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.PRISM_BEETLE.get())));
 		MARSH_WISP_SPAWN_EGG = item("marsh_wisp_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MARSH_WISP.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.MARSH_WISP.get())));
 		LAMP_SNAIL_SPAWN_EGG = item("lamp_snail_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.LAMP_SNAIL.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.LAMP_SNAIL.get())));
 		MIRE_LURKER_SPAWN_EGG = item("mire_lurker_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MIRE_LURKER.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.MIRE_LURKER.get())));
 		MIRE_MATRIARCH_SPAWN_EGG = item("mire_matriarch_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MIRE_MATRIARCH.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.MIRE_MATRIARCH.get())));
 		GLIMMERHEN_SPAWN_EGG = item("glimmerhen_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.GLIMMERHEN.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.GLIMMERHEN.get())));
 		GLOOMHORN_SPAWN_EGG = item("gloomhorn_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.GLOOMHORN.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.GLOOMHORN.get())));
 		SHADE_SPAWN_EGG = item("shade_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.SHADE.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.SHADE.get())));
 		DUSK_SOVEREIGN_SPAWN_EGG = item("dusk_sovereign_spawn_egg",
-				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.DUSK_SOVEREIGN.get())));
+				properties -> new SpawnEggItem(properties.spawns(ModEntities.DUSK_SOVEREIGN.get())));
 	}
 }

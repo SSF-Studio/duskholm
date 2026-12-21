@@ -9,9 +9,9 @@
           "type": "minecraft:item",
           "name": "minecraft:feather",
           "weight": 1,
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0.0,
@@ -19,8 +19,8 @@
               }
             },
             {
-              "function": "minecraft:enchanted_count_increase",
-                "enchantment": "minecraft:looting",
+              "type": "minecraft:enchanted_count_increase",
+              "enchantment": "minecraft:looting",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 0.0,
