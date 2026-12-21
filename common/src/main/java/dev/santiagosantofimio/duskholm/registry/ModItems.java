@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.item.MistLureItem;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
@@ -74,6 +75,8 @@ public final class ModItems {
 	public static Supplier<Item> MIRE_PEARL;
 	public static Supplier<Item> MIST_GEYSER;
 	public static Supplier<Item> VEIL_LANTERN;
+	public static Supplier<Item> MIST_LURE;
+	public static Supplier<Item> MIST_WEAVER_SPAWN_EGG;
 	public static Supplier<Item> CRYPT_SIGIL;
 	public static Supplier<Item> CRYPT_PLATE;
 	public static Supplier<Item> CRYPT_GATE;
@@ -194,6 +197,8 @@ public final class ModItems {
 				.food(new FoodProperties.Builder().alwaysEdible().build(), pearlEffects())));
 		VEIL_LANTERN = item("veil_lantern",
 				properties -> new VeilLanternItem(properties.rarity(Rarity.RARE).stacksTo(1)));
+		MIST_LURE = item("mist_lure",
+				properties -> new MistLureItem(properties.rarity(Rarity.RARE).stacksTo(1)));
 		STARROOT = item("starroot", properties -> new BlockItem(ModBlocks.STARROOT_CROP.get(), properties.useItemDescriptionPrefix().food(food(3, 0.4F))));
 		DUSKGRAIN = item("duskgrain", properties -> new Item(properties));
 		DUSKGRAIN_SEEDS = item("duskgrain_seeds", properties -> new BlockItem(ModBlocks.DUSKGRAIN_CROP.get(), properties.useItemDescriptionPrefix()));
@@ -207,6 +212,8 @@ public final class ModItems {
 		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
 		CRYPT_CUSTODIAN_SPAWN_EGG = item("crypt_custodian_spawn_egg",
 				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.CRYPT_CUSTODIAN.get())));
+		MIST_WEAVER_SPAWN_EGG = item("mist_weaver_spawn_egg",
+				properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.MIST_WEAVER.get())));
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);
