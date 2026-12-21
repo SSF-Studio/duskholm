@@ -8,16 +8,14 @@
         {
           "type": "minecraft:item",
           "name": "duskholm:mire_pearl",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2.0,
-                "max": 3.0
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2.0,
+              "max": 3.0
             }
-          ]
+          }
         }
       ]
     },
@@ -28,16 +26,14 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:slime_ball",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 3.0,
-                "max": 6.0
-              }
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 3.0,
+              "max": 6.0
             }
-          ]
+          }
         }
       ]
     }
