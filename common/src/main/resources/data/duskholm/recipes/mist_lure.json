@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WDW",
+    "DSD",
+    "WDW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:cobweb"
+    },
+    "D": {
+      "item": "duskholm:duskite_ingot"
+    },
+    "S": {
+      "item": "duskholm:dusk_shard"
+    }
+  },
+  "result": {
+    "item": "duskholm:mist_lure"
+  }
+}

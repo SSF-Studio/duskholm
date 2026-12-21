@@ -206,5 +206,11 @@
   "advancement.duskholm.duskgrain_loaf.title": "Warm Hearth",
   "advancement.duskholm.duskgrain_loaf.description": "Bake a Duskgrain Loaf from your own harvest",
   "advancement.duskholm.starroot_skewer.title": "Night Snack",
-  "advancement.duskholm.starroot_skewer.description": "Craft a Starroot Skewer"
+  "advancement.duskholm.starroot_skewer.description": "Craft a Starroot Skewer",
+  "item.duskholm.mist_lure": "Mist Lure",
+  "item.duskholm.mist_weaver_spawn_egg": "Mist Weaver Spawn Egg",
+  "entity.duskholm.mist_weaver": "Mist Weaver",
+  "tooltip.duskholm.mist_lure": "Use it on the ground in Duskholm to call the Mist Weaver",
+  "advancement.duskholm.mist_weaver.title": "Lost in the Web",
+  "advancement.duskholm.mist_weaver.description": "Defeat the Mist Weaver"
 }
