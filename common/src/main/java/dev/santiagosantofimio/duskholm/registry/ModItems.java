@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.item.MistLureItem;
 import net.minecraft.world.item.ItemNameBlockItem;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
@@ -70,6 +71,8 @@ public final class ModItems {
 	public static Supplier<Item> MIRE_PEARL;
 	public static Supplier<Item> MIST_GEYSER;
 	public static Supplier<Item> VEIL_LANTERN;
+	public static Supplier<Item> MIST_LURE;
+	public static Supplier<Item> MIST_WEAVER_SPAWN_EGG;
 	public static Supplier<Item> CRYPT_SIGIL;
 	public static Supplier<Item> CRYPT_PLATE;
 	public static Supplier<Item> CRYPT_GATE;
@@ -197,6 +200,8 @@ public final class ModItems {
 				() -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16).food(pearlEffects())));
 		VEIL_LANTERN = item("veil_lantern",
 				() -> new VeilLanternItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		MIST_LURE = item("mist_lure",
+				() -> new MistLureItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
 		STARROOT = item("starroot", () -> new ItemNameBlockItem(ModBlocks.STARROOT_CROP.get(), new Item.Properties().food(food(3, 0.4F))));
 		DUSKGRAIN = item("duskgrain", () -> new Item(new Item.Properties()));
 		DUSKGRAIN_SEEDS = item("duskgrain_seeds", () -> new ItemNameBlockItem(ModBlocks.DUSKGRAIN_CROP.get(), new Item.Properties()));
@@ -208,6 +213,7 @@ public final class ModItems {
 		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
 		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
 		CRYPT_CUSTODIAN_SPAWN_EGG = egg("crypt_custodian_spawn_egg", ModEntities.CRYPT_CUSTODIAN, 0x2B2F44, 0x8EA8FF);
+		MIST_WEAVER_SPAWN_EGG = egg("mist_weaver_spawn_egg", ModEntities.MIST_WEAVER, 0x3A4A5E, 0xDDE8F5);
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);
