@@ -43,13 +43,17 @@ Every creature has its own model, texture and sounds.
 - **Shade:** Blinks behind you when you look away.
 - **Mire Lurker:** Hides in the swamp mud, lures you in and ambushes.
 - **Mire Matriarch** (mini boss): Drags you with her tongue. Drops Mire Pearls, which grant water breathing and night vision.
+- **Dusk Peddler:** A wandering merchant who lives in every Wanderer Camp. Trade Dusk Shards for seeds, food and glow blooms, or sell him your harvest.
 - **Crypt Custodian** (mini boss): Guards the Veiled Crypt. Slams the ground and calls Shades when hurt. Drops the Veil Lantern, a relic that gives night vision.
 - **Dusk Sovereign** (boss): Drops 4 Sovereign Cores. Each one upgrades a duskite armor piece and keeps its enchantments. The full set removes fall damage and grants night vision.
+- **Mist Weaver** (boss): A giant fog spider for after the Sovereign. Its mist pulse darkens and slows, its silk line drags you in, and below half health it calls cave spiders. Drops the Mist Lure, a charm that calls it again.
 
 ![Features](https://cdn.modrinth.com/data/cached_images/ee16345643f7c86a0256f0f67e2f81733b95b5a5.jpeg)
 
 - **Its own dimension:** The Overworld, the Nether and the End are not changed.
 - **Safe arrival:** You never appear inside a block or over the void.
+- **Life in the realm:** Grow Starroot and Duskgrain on farmland, then cook Starroot Skewers (night vision), Duskgrain Loaves and Roasted Starroot. The Wanderer Camps come with their own farm plots.
+- **Mist Lure:** Craft it with cobwebs, Duskite Ingots and a Dusk Shard, then use it on the ground in Duskholm to call the Mist Weaver.
 - **Progression:** Duskite ore, tools and armor, then the Sovereign upgrade, with their own advancements.
 - **Multiplayer ready:** Altars and boss victories are saved with the world.
 - **Configurable:** Settings live in `config/duskholm.json`. Apply them with `/duskholm reload`.
@@ -57,7 +61,7 @@ Every creature has its own model, texture and sounds.
 
 ![Installation](https://cdn.modrinth.com/data/cached_images/7d3eba204f1cbe17607d4e94858f861469314044.jpeg)
 
-1. Download the file for your Minecraft version (26.3, 26.1.2, 1.21.11, 1.21.1, 1.20.1, 1.18.2 or 1.16.5) and loader (Fabric, NeoForge or Forge).
+1. Download the file for your Minecraft version (26.4, 26.3, 26.1.2, 1.21.11, 1.21.1, 1.20.1, 1.18.2 or 1.16.5) and loader (Fabric, NeoForge or Forge).
 2. On Fabric, also install Fabric API. There are no other dependencies.
 3. Drop the jar into the `mods` folder of your game and of your server. It is needed on both.
 
