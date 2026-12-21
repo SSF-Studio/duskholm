@@ -41,6 +41,8 @@ public final class DuskholmConfig {
 		DEFAULTS.put("custodianHealth", 160.0);
 		DEFAULTS.put("custodianDamage", 8.0);
 		DEFAULTS.put("cryptPlateDamage", 4.0);
+		DEFAULTS.put("weaverHealth", 240.0);
+		DEFAULTS.put("weaverDamage", 9.0);
 		DEFAULTS.put("peddlerMaxUses", 8);
 		DEFAULTS.put("peddlerHealth", 24.0);
 		DEFAULTS.put("skewerNightVisionSeconds", 30);
@@ -162,6 +164,14 @@ public final class DuskholmConfig {
 
 	public double custodianDamage() {
 		return values.get("custodianDamage").doubleValue();
+	}
+
+	public double weaverHealth() {
+		return Math.max(1.0, values.get("weaverHealth").doubleValue());
+	}
+
+	public double weaverDamage() {
+		return values.get("weaverDamage").doubleValue();
 	}
 
 	public double cryptPlateDamage() {

@@ -1,0 +1,52 @@
+package dev.santiagosantofimio.duskholm.test;
+
+import dev.santiagosantofimio.duskholm.entity.MistWeaverEntity;
+import net.minecraft.world.effect.MobEffects;
+import dev.santiagosantofimio.duskholm.entity.ShadeEntity;
+import dev.santiagosantofimio.duskholm.registry.ModEntities;
+import dev.santiagosantofimio.duskholm.registry.ModItems;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.zombie.Zombie;
+
+public class WeaverGameTests {
+
+	private static Zombie victim(GameTestHelper helper, int x, int z) {
+		return helper.spawnWithNoFreeWill(EntityTypes.ZOMBIE, new BlockPos(x, 2, z));
+	}
+
+	private static MistWeaverEntity weaver(GameTestHelper helper) {
+		return helper.spawnWithNoFreeWill(ModEntities.MIST_WEAVER.get(), new BlockPos(4, 2, 4));
+	}
+
+	@GameTest(maxTicks = 400)
+	public void mistWeaverPulseDarkensNearby(GameTestHelper helper) {
+		MistWeaverEntity weaver = weaver(helper);
+		helper.assertTrue(weaver.getMaxHealth() == 240.0F, "health " + weaver.getMaxHealth());
+		Zombie target = victim(helper, 8, 4);
+		weaver.setTarget(target);
+		helper.succeedWhen(() -> {
+			helper.assertTrue(target.hasEffect(MobEffects.DARKNESS), "the mist pulse should affect nearby creatures");
+			weaver.discard();
+			target.discard();
+		});
+	}
+
+	@GameTest(maxTicks = 400)
+	public void mistWeaverCallsBroodWhenHurt(GameTestHelper helper) {
+		MistWeaverEntity weaver = weaver(helper);
+		Zombie target = victim(helper, 12, 12);
+		weaver.setHealth(weaver.getMaxHealth() * 0.3F);
+		weaver.setTarget(target);
+		helper.succeedWhen(() -> {
+			helper.assertTrue(!helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.spider.CaveSpider.class, weaver.getBoundingBox().inflate(20.0)).isEmpty(), "no brood yet");
+			weaver.discard();
+			target.discard();
+		});
+	}
+}
