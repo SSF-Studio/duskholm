@@ -5,6 +5,7 @@ import dev.santiagosantofimio.duskholm.entity.MarshWispEntity;
 import dev.santiagosantofimio.duskholm.entity.PrismBeetleEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskRayEntity;
 import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
+import dev.santiagosantofimio.duskholm.entity.DuskPeddlerEntity;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.entity.DuskSovereignEntity;
 import dev.santiagosantofimio.duskholm.entity.GlimmerhenEntity;
@@ -33,6 +34,7 @@ public final class ModEntities {
 
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
 	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
+	public static Supplier<EntityType<DuskPeddlerEntity>> DUSK_PEDDLER;
 
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
 	public static Supplier<EntityType<MarshWispEntity>> MARSH_WISP;
@@ -65,6 +67,10 @@ public final class ModEntities {
 		CRYPT_CUSTODIAN = platform.registerEntityType("crypt_custodian", () -> EntityType.Builder
 				.of(CryptCustodianEntity::new, MobCategory.MONSTER).sized(1.3F, 2.9F).clientTrackingRange(10)
 				.build(DuskholmMod.id("crypt_custodian").toString()));
+		DUSK_PEDDLER = platform.registerEntityType("dusk_peddler", () -> EntityType.Builder
+				.of(DuskPeddlerEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10)
+				.build(DuskholmMod.id("dusk_peddler").toString()));
+		platform.registerAttributes(DUSK_PEDDLER, DuskPeddlerEntity::createAttributes);
 		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);
 		platform.registerAttributes(MIRE_MATRIARCH, MireMatriarchEntity::createAttributes);

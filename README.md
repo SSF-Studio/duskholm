@@ -66,6 +66,9 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | watcherFeatherSeconds | 12 | Slow falling from the Watcher's Feather |
 | graveBellSeconds | 10 | How long the Grave Bell reveals monsters |
 | graveBellRange | 24.0 | Reach of the Grave Bell, in blocks |
+| peddlerMaxUses | 8 | Uses of each Dusk Peddler trade |
+| peddlerHealth | 24.0 | Health of the Dusk Peddler |
+| skewerNightVisionSeconds | 30 | Night vision from a Starroot Skewer |
 | veilLanternSeconds | 30 | How long the Veil Lantern gives night vision |
 | custodianHealth | 160.0 | Health of the Crypt Custodian |
 | custodianDamage | 8.0 | Melee damage of the Crypt Custodian |

@@ -1,6 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.item.DuskiteTier;
 import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
 import dev.santiagosantofimio.duskholm.item.GraveBellItem;
@@ -20,6 +21,7 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
@@ -98,6 +100,13 @@ public final class ModItems {
 	public static Supplier<Item> STAR_SEAL;
 	public static Supplier<Item> WATCHER_FEATHER;
 	public static Supplier<Item> GRAVE_BELL;
+	public static Supplier<Item> STARROOT;
+	public static Supplier<Item> DUSKGRAIN;
+	public static Supplier<Item> DUSKGRAIN_SEEDS;
+	public static Supplier<Item> STARROOT_SKEWER;
+	public static Supplier<Item> DUSKGRAIN_LOAF;
+	public static Supplier<Item> ROASTED_STARROOT;
+	public static Supplier<Item> DUSK_PEDDLER_SPAWN_EGG;
 
 	private ModItems() {
 	}
@@ -126,6 +135,16 @@ public final class ModItems {
 		return new FoodProperties.Builder().alwaysEdible()
 				.effect(new MobEffectInstance(MobEffects.WATER_BREATHING, 3600), 1.0F)
 				.effect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600), 1.0F)
+				.build();
+	}
+
+	private static FoodProperties food(int nutrition, float saturation) {
+		return new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
+	}
+
+	private static FoodProperties skewerEffects() {
+		return new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F)
+				.effect(new MobEffectInstance(MobEffects.NIGHT_VISION, DuskholmConfig.get().skewerNightVisionTicks()), 1.0F)
 				.build();
 	}
 
@@ -176,6 +195,14 @@ public final class ModItems {
 				() -> new GraveBellItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
 		VEIL_LANTERN = item("veil_lantern",
 				() -> new VeilLanternItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		STARROOT = item("starroot", () -> new ItemNameBlockItem(ModBlocks.STARROOT_CROP.get(), new Item.Properties().food(food(3, 0.4F))));
+		DUSKGRAIN = item("duskgrain", () -> new Item(new Item.Properties()));
+		DUSKGRAIN_SEEDS = item("duskgrain_seeds", () -> new ItemNameBlockItem(ModBlocks.DUSKGRAIN_CROP.get(), new Item.Properties()));
+		STARROOT_SKEWER = item("starroot_skewer", () -> new Item(new Item.Properties().food(skewerEffects())));
+		DUSKGRAIN_LOAF = item("duskgrain_loaf", () -> new Item(new Item.Properties().food(food(6, 0.6F))));
+		ROASTED_STARROOT = item("roasted_starroot", () -> new Item(new Item.Properties().food(food(6, 0.8F))));
+		DUSK_PEDDLER_SPAWN_EGG = item("dusk_peddler_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.DUSK_PEDDLER.get(), 0x3B2E6B, 0xE8B25A, new Item.Properties()));
 		CRYPT_SIGIL = blockItem("crypt_sigil", ModBlocks.CRYPT_SIGIL);
 		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
 		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);

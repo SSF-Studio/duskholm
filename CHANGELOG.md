@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0
+
+- Minecraft 26.4 support.
+- Life in the realm: the Dusk Peddler, a wandering merchant who lives in every Wanderer Camp and trades for Dusk Shards.
+- Two crops, Starroot and Duskgrain, that grow on farmland and are already planted in the Wanderer Camps.
+- New foods: Starroot Skewer (night vision), Duskgrain Loaf and Roasted Starroot.
+- Camp chests can hold Starroot, Duskgrain Seeds and bread.
+- Three new advancements and config keys peddlerMaxUses, peddlerHealth and skewerNightVisionSeconds.
+
 ## 1.4.0
 
 - The Veiled Crypt: a large multi-room structure on the floor of the Veiled Hollows, with a trapped corridor, a puzzle room, a treasure room and a sealed boss chamber.
