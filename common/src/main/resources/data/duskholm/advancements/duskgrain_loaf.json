@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:duskgrain_loaf"
+    },
+    "title": {
+      "translate": "advancement.duskholm.duskgrain_loaf.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.duskgrain_loaf.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "duskholm:duskgrain_loaf"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:starroot"
+}
