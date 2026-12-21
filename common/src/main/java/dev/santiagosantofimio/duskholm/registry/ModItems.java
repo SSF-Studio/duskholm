@@ -5,6 +5,7 @@ import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.item.DuskiteTier;
 import dev.santiagosantofimio.duskholm.item.SovereignArmorItem;
 import dev.santiagosantofimio.duskholm.item.GraveBellItem;
+import dev.santiagosantofimio.duskholm.item.MistLureItem;
 import dev.santiagosantofimio.duskholm.item.VeilLanternItem;
 import dev.santiagosantofimio.duskholm.item.WatcherFeatherItem;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
@@ -64,6 +65,8 @@ public final class ModItems {
 	public static Supplier<Item> MIRE_PEARL;
 	public static Supplier<Item> MIST_GEYSER;
 	public static Supplier<Item> VEIL_LANTERN;
+	public static Supplier<Item> MIST_LURE;
+	public static Supplier<Item> MIST_WEAVER_SPAWN_EGG;
 	public static Supplier<Item> CRYPT_SIGIL;
 	public static Supplier<Item> CRYPT_PLATE;
 	public static Supplier<Item> CRYPT_GATE;
@@ -203,6 +206,9 @@ public final class ModItems {
 		ROASTED_STARROOT = item("roasted_starroot", () -> new Item(new Item.Properties().food(food(6, 0.8F))));
 		DUSK_PEDDLER_SPAWN_EGG = item("dusk_peddler_spawn_egg",
 				() -> new SpawnEggItem(ModEntities.DUSK_PEDDLER.get(), 0x3B2E6B, 0xE8B25A, new Item.Properties()));
+		MIST_LURE = item("mist_lure", () -> new MistLureItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		MIST_WEAVER_SPAWN_EGG = item("mist_weaver_spawn_egg",
+				() -> new SpawnEggItem(ModEntities.MIST_WEAVER.get(), 0x3A4A5E, 0xDDE8F5, new Item.Properties()));
 		CRYPT_SIGIL = blockItem("crypt_sigil", ModBlocks.CRYPT_SIGIL);
 		CRYPT_PLATE = blockItem("crypt_plate", ModBlocks.CRYPT_PLATE);
 		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);

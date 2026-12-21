@@ -5,6 +5,7 @@ import dev.santiagosantofimio.duskholm.entity.MarshWispEntity;
 import dev.santiagosantofimio.duskholm.entity.PrismBeetleEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskRayEntity;
 import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
+import dev.santiagosantofimio.duskholm.entity.MistWeaverEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskPeddlerEntity;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.entity.DuskSovereignEntity;
@@ -34,6 +35,7 @@ public final class ModEntities {
 
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
 	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
+	public static Supplier<EntityType<MistWeaverEntity>> MIST_WEAVER;
 	public static Supplier<EntityType<DuskPeddlerEntity>> DUSK_PEDDLER;
 
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
@@ -71,7 +73,11 @@ public final class ModEntities {
 				.of(DuskPeddlerEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10)
 				.build(DuskholmMod.id("dusk_peddler").toString()));
 		platform.registerAttributes(DUSK_PEDDLER, DuskPeddlerEntity::createAttributes);
+		MIST_WEAVER = platform.registerEntityType("mist_weaver", () -> EntityType.Builder
+				.of(MistWeaverEntity::new, MobCategory.MONSTER).sized(2.2F, 1.4F).clientTrackingRange(12)
+				.build(DuskholmMod.id("mist_weaver").toString()));
 		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
+		platform.registerAttributes(MIST_WEAVER, MistWeaverEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);
 		platform.registerAttributes(MIRE_MATRIARCH, MireMatriarchEntity::createAttributes);
 		platform.registerSpawnPlacement(MIRE_LURKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,

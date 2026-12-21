@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+
+- The Mist Weaver: a second boss for after the Dusk Sovereign. It releases a darkening mist pulse, pulls its target in with a silk line, and below half health calls cave spiders.
+- Mist Lure: craft it with cobwebs, Duskite Ingots and a Dusk Shard, then use it on the ground in Duskholm to call the Mist Weaver. The boss always drops a new Mist Lure, plus Duskite Ingots and Dusk Shards.
+- New advancement "Lost in the Web" and config keys weaverHealth and weaverDamage.
+- On 1.18.2 and 1.16.5 the mist pulse blinds instead of darkening, because those versions have no Darkness effect.
+
 ## 1.5.0
 
 - Minecraft 26.4 support.

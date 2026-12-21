@@ -328,6 +328,42 @@ public class UpdateGameTests implements FabricGameTest {
 		helper.succeed();
 	}
 
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 400)
+	public void mistWeaverPulseDarkensNearby(GameTestHelper helper) {
+		dev.santiagosantofimio.duskholm.entity.MistWeaverEntity weaver = helper.spawnWithNoFreeWill(ModEntities.MIST_WEAVER.get(), new BlockPos(4, 2, 4));
+		helper.assertTrue(weaver.getMaxHealth() == 240.0F, "health " + weaver.getMaxHealth());
+		net.minecraft.world.entity.monster.Zombie target = victim(helper, 8, 4);
+		weaver.setTarget(target);
+		helper.succeedWhen(() -> {
+			helper.assertTrue(target.hasEffect(MobEffects.DARKNESS), "the mist pulse should darken nearby creatures");
+			weaver.discard();
+			target.discard();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 600)
+	public void mistWeaverCallsBroodWhenHurt(GameTestHelper helper) {
+		dev.santiagosantofimio.duskholm.entity.MistWeaverEntity weaver = helper.spawnWithNoFreeWill(ModEntities.MIST_WEAVER.get(), new BlockPos(4, 2, 4));
+		net.minecraft.world.entity.monster.Zombie target = victim(helper, 12, 12);
+		weaver.setHealth(weaver.getMaxHealth() * 0.3F);
+		weaver.setTarget(target);
+		helper.succeedWhen(() -> {
+			helper.assertTrue(!helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.CaveSpider.class, weaver.getBoundingBox().inflate(20.0)).isEmpty(), "no brood yet");
+			weaver.discard();
+			target.discard();
+		});
+	}
+
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
+	public void mistWeaverDataLoads(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		LootTable table = level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, DuskholmMod.id("entities/mist_weaver")));
+		helper.assertTrue(table != LootTable.EMPTY, "missing loot");
+		helper.assertTrue(level.getServer().getAdvancements().get(DuskholmMod.id("mist_weaver")) != null, "missing advancement");
+		helper.assertTrue(level.getServer().getRecipeManager().byKey(DuskholmMod.id("mist_lure")).isPresent(), "missing recipe");
+		helper.succeed();
+	}
+
 	private static net.minecraft.world.entity.monster.Zombie victim(GameTestHelper helper, int x, int z) {
 		return helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, new BlockPos(x, 2, z));
 	}

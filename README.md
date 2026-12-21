@@ -72,6 +72,8 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | veilLanternSeconds | 30 | How long the Veil Lantern gives night vision |
 | custodianHealth | 160.0 | Health of the Crypt Custodian |
 | custodianDamage | 8.0 | Melee damage of the Crypt Custodian |
+| weaverHealth | 240.0 | Health of the Mist Weaver |
+| weaverDamage | 9.0 | Melee damage of the Mist Weaver |
 | cryptPlateDamage | 4.0 | Damage of a Crypt Plate |
 
 ## Commands
