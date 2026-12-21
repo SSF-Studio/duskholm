@@ -7,4 +7,5 @@ public final class CreatureState extends LivingEntityRenderState {
 	public boolean saddled;
 	public boolean buried;
 	public boolean slamming;
+	public boolean pulsing;
 }

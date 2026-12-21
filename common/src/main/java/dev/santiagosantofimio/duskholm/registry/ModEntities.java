@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.entity.MistWeaverEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskPeddlerEntity;
 import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
 import dev.santiagosantofimio.duskholm.entity.LampSnailEntity;
@@ -37,6 +38,7 @@ public final class ModEntities {
 
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
 	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
+	public static Supplier<EntityType<MistWeaverEntity>> MIST_WEAVER;
 	public static Supplier<EntityType<DuskPeddlerEntity>> DUSK_PEDDLER;
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
 	public static Supplier<EntityType<MarshWispEntity>> MARSH_WISP;
@@ -69,11 +71,15 @@ public final class ModEntities {
 		CRYPT_CUSTODIAN = platform.registerEntityType("crypt_custodian", () -> EntityType.Builder
 				.of(CryptCustodianEntity::new, MobCategory.MONSTER).sized(1.3F, 2.9F).clientTrackingRange(10)
 				.build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("crypt_custodian"))));
+		MIST_WEAVER = platform.registerEntityType("mist_weaver", () -> EntityType.Builder
+				.of(MistWeaverEntity::new, MobCategory.MONSTER).sized(2.2F, 1.4F).clientTrackingRange(12)
+				.build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("mist_weaver"))));
 		DUSK_PEDDLER = platform.registerEntityType("dusk_peddler", () -> EntityType.Builder
 				.of(DuskPeddlerEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10)
 				.build(ResourceKey.create(Registries.ENTITY_TYPE, DuskholmMod.id("dusk_peddler"))));
 		platform.registerAttributes(DUSK_PEDDLER, DuskPeddlerEntity::createAttributes);
 		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
+		platform.registerAttributes(MIST_WEAVER, MistWeaverEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);
 		platform.registerAttributes(MIRE_MATRIARCH, MireMatriarchEntity::createAttributes);
 		platform.registerSpawnPlacement(MIRE_LURKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
