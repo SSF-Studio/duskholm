@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.client;
 
+import dev.santiagosantofimio.duskholm.client.model.DuskPeddlerModel;
 import dev.santiagosantofimio.duskholm.client.model.CryptCustodianModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
@@ -42,6 +43,7 @@ public final class ModRenderers {
 		creature(registrar, ModEntities.DUSK_RAY, "dusk_ray", DuskRayModel::new, 0.9F, 1.4F);
 		creature(registrar, ModEntities.GLIMMERHEN, "glimmerhen", GlimmerhenModel::new, 0.3F, 1.0F);
 		creature(registrar, ModEntities.SHADE, "shade", ShadeModel::new, 0.4F, 1.0F);
+		creature(registrar, ModEntities.DUSK_PEDDLER, "dusk_peddler", DuskPeddlerModel::new, 0.5F, 1.0F);
 		creature(registrar, ModEntities.DUSK_SOVEREIGN, "dusk_sovereign", DuskSovereignModel::new, 1.2F, 1.6F);
 		creature(registrar, ModEntities.CRYPT_CUSTODIAN, "crypt_custodian", CryptCustodianModel::new, 1.0F, 1.0F);
 		creature(registrar, ModEntities.MIRE_MATRIARCH, "mire_matriarch", MireMatriarchModel::new, 1.4F, 1.15F);

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "duskholm:item/dusk_peddler_spawn_egg"
+  }
+}

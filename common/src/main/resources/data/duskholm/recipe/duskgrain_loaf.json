@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG"
+  ],
+  "key": {
+    "G": "duskholm:duskgrain"
+  },
+  "result": {
+    "id": "duskholm:duskgrain_loaf",
+    "count": 2
+  }
+}
