@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:starroot"
+    },
+    "title": {
+      "translate": "advancement.duskholm.starroot.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.starroot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:starroot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:seal_wanderer_camp"
+}

@@ -192,5 +192,21 @@
   "advancement.duskholm.crypt_custodian.title": "Duty Ended",
   "advancement.duskholm.crypt_custodian.description": "Defeat the Crypt Custodian",
   "advancement.duskholm.crypt_relic.title": "Lit From Within",
-  "advancement.duskholm.crypt_relic.description": "Take the Veil Lantern from the Crypt Custodian"
+  "advancement.duskholm.crypt_relic.description": "Take the Veil Lantern from the Crypt Custodian",
+  "block.duskholm.starroot_crop": "Starroot Crop",
+  "block.duskholm.duskgrain_crop": "Duskgrain Crop",
+  "item.duskholm.starroot": "Starroot",
+  "item.duskholm.duskgrain": "Duskgrain",
+  "item.duskholm.duskgrain_seeds": "Duskgrain Seeds",
+  "item.duskholm.starroot_skewer": "Starroot Skewer",
+  "item.duskholm.duskgrain_loaf": "Duskgrain Loaf",
+  "item.duskholm.roasted_starroot": "Roasted Starroot",
+  "item.duskholm.dusk_peddler_spawn_egg": "Dusk Peddler Spawn Egg",
+  "entity.duskholm.dusk_peddler": "Dusk Peddler",
+  "advancement.duskholm.starroot.title": "Root of the Stars",
+  "advancement.duskholm.starroot.description": "Get a Starroot from a Dusk Peddler or a camp chest",
+  "advancement.duskholm.duskgrain_loaf.title": "Warm Hearth",
+  "advancement.duskholm.duskgrain_loaf.description": "Bake a Duskgrain Loaf from your own harvest",
+  "advancement.duskholm.starroot_skewer.title": "Night Snack",
+  "advancement.duskholm.starroot_skewer.description": "Craft a Starroot Skewer"
 }
