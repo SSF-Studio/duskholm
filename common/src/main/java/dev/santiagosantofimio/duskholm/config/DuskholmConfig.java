@@ -41,6 +41,9 @@ public final class DuskholmConfig {
 		DEFAULTS.put("custodianHealth", 160.0);
 		DEFAULTS.put("custodianDamage", 8.0);
 		DEFAULTS.put("cryptPlateDamage", 4.0);
+		DEFAULTS.put("peddlerMaxUses", 8);
+		DEFAULTS.put("peddlerHealth", 24.0);
+		DEFAULTS.put("skewerNightVisionSeconds", 30);
 	}
 
 	private final Map<String, Number> values;
@@ -163,6 +166,18 @@ public final class DuskholmConfig {
 
 	public double cryptPlateDamage() {
 		return Math.max(0.0, values.get("cryptPlateDamage").doubleValue());
+	}
+
+	public int peddlerMaxUses() {
+		return Math.max(1, values.get("peddlerMaxUses").intValue());
+	}
+
+	public double peddlerHealth() {
+		return Math.max(1.0, values.get("peddlerHealth").doubleValue());
+	}
+
+	public int skewerNightVisionTicks() {
+		return Math.max(0, values.get("skewerNightVisionSeconds").intValue()) * 20;
 	}
 
 	public double graveBellRange() {

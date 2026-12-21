@@ -1,0 +1,33 @@
+package dev.santiagosantofimio.duskholm.block;
+
+import dev.santiagosantofimio.duskholm.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import java.util.Random;
+import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class DuskgrainCropBlock extends CropBlock {
+
+	private static final int GROWTH_ODDS = 3;
+	private static final int MIN_LIGHT = 6;
+
+	public DuskgrainCropBlock(Properties properties) {
+		super(properties);
+	}
+
+	@Override
+	protected ItemLike getBaseSeedId() {
+		return ModItems.DUSKGRAIN_SEEDS.get();
+	}
+
+	@Override
+	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, Random random) {
+		int age = getAge(state);
+		boolean lit = level.canSeeSky(pos) || level.getRawBrightness(pos, 0) >= MIN_LIGHT;
+		if (age < getMaxAge() && lit && random.nextInt(GROWTH_ODDS) == 0) {
+			level.setBlock(pos, getStateForAge(age + 1), 2);
+		}
+	}
+}

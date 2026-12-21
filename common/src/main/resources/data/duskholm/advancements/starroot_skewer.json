@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:starroot_skewer"
+    },
+    "title": {
+      "translate": "advancement.duskholm.starroot_skewer.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.starroot_skewer.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:starroot_skewer"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:starroot"
+}
