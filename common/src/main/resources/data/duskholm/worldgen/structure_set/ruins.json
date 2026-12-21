@@ -9,6 +9,10 @@
     "type": "minecraft:random_spread",
     "spacing": 10,
     "separation": 4,
-    "salt": 1618033
+    "salt": 1618033,
+    "exclusion_zone": {
+      "other_set": "duskholm:wanderer_camp",
+      "chunk_count": 2
+    }
   }
 }
