@@ -208,5 +208,11 @@
   "advancement.duskholm.duskgrain_loaf.title": "Hogar cálido",
   "advancement.duskholm.duskgrain_loaf.description": "Hornea una hogaza de grano del ocaso con tu propia cosecha",
   "advancement.duskholm.starroot_skewer.title": "Merienda nocturna",
-  "advancement.duskholm.starroot_skewer.description": "Fabrica una brocheta de raíz estelar"
+  "advancement.duskholm.starroot_skewer.description": "Fabrica una brocheta de raíz estelar",
+  "item.duskholm.mist_lure": "Señuelo de niebla",
+  "item.duskholm.mist_weaver_spawn_egg": "Huevo generador de Tejedora de Niebla",
+  "entity.duskholm.mist_weaver": "Tejedora de Niebla",
+  "tooltip.duskholm.mist_lure": "Úsalo en el suelo de Duskholm para llamar a la Tejedora de Niebla",
+  "advancement.duskholm.mist_weaver.title": "Perdido en la red",
+  "advancement.duskholm.mist_weaver.description": "Derrota a la Tejedora de Niebla"
 }
