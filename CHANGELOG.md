@@ -8,6 +8,7 @@
 - New foods: Starroot Skewer (night vision), Duskgrain Loaf and Roasted Starroot.
 - Camp chests can hold Starroot, Duskgrain Seeds and bread.
 - Three new advancements and config keys peddlerMaxUses, peddlerHealth and skewerNightVisionSeconds.
+- Ruins and Ruined Libraries no longer generate on top of Wanderer Camps.
 
 ## 1.4.0
 
