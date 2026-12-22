@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.fabric;
 
+import dev.santiagosantofimio.duskholm.world.SkyShow;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import dev.santiagosantofimio.duskholm.command.DuskholmCommands;
@@ -12,6 +14,7 @@ public final class DuskholmFabric implements ModInitializer {
 	public void onInitialize() {
 		Platforms.set(new FabricPlatform());
 		DuskholmMod.init();
+		ServerTickEvents.END_LEVEL_TICK.register(SkyShow::tick);
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> DuskholmCommands.register(dispatcher));
 	}
 }

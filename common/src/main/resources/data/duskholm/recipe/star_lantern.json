@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NFN",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "F": "duskholm:star_fragment"
+  },
+  "result": {
+    "id": "duskholm:star_lantern",
+    "count": 2
+  }
+}

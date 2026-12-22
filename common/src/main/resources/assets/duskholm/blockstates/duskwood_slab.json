@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "duskholm:block/duskwood_slab"
+    },
+    "type=double": {
+      "model": "duskholm:block/duskwood_planks"
+    },
+    "type=top": {
+      "model": "duskholm:block/duskwood_slab_top"
+    }
+  }
+}

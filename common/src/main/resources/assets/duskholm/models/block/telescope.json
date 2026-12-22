@@ -1,0 +1,1064 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "telescope": "duskholm:block/telescope",
+    "particle": "duskholm:block/telescope"
+  },
+  "elements": [
+    {
+      "from": [
+        4.75,
+        1,
+        5.5
+      ],
+      "to": [
+        6.75,
+        6.5,
+        7.5
+      ],
+      "rotation": {
+        "origin": [
+          5.75,
+          6.5,
+          6.5
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            10.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            10.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        4.55,
+        -0.05,
+        5.3
+      ],
+      "to": [
+        6.95,
+        1.2,
+        7.7
+      ],
+      "rotation": {
+        "origin": [
+          5.75,
+          6.5,
+          6.5
+        ],
+        "axis": "z",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        9.25,
+        1,
+        5.5
+      ],
+      "to": [
+        11.25,
+        6.5,
+        7.5
+      ],
+      "rotation": {
+        "origin": [
+          10.25,
+          6.5,
+          6.5
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            10.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            10.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        9.05,
+        -0.05,
+        5.3
+      ],
+      "to": [
+        11.45,
+        1.2,
+        7.7
+      ],
+      "rotation": {
+        "origin": [
+          10.25,
+          6.5,
+          6.5
+        ],
+        "axis": "z",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1,
+        8.75
+      ],
+      "to": [
+        9,
+        6.5,
+        10.75
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          6.5,
+          9.75
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            14.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            10.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            8.5,
+            5.0,
+            10.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        6.8,
+        -0.05,
+        8.55
+      ],
+      "to": [
+        9.2,
+        1.2,
+        10.95
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          6.5,
+          9.75
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            1.0,
+            4.5,
+            3.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        5.75,
+        5
+      ],
+      "to": [
+        11.5,
+        7,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            8.0,
+            7.5,
+            9.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            8.0,
+            7.5,
+            9.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            8.0,
+            7.0,
+            9.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            8.0,
+            7.0,
+            9.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            8.0,
+            7.5,
+            14.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            8.0,
+            7.5,
+            14.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        7,
+        6
+      ],
+      "to": [
+        10,
+        7.75,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.5,
+            1.5,
+            5.5,
+            2.5
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            1.5,
+            1.5,
+            5.5,
+            2.5
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            1.5,
+            5.5,
+            2.5
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            1.5,
+            5.5,
+            2.5
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            1.5,
+            1.5,
+            5.5,
+            5.5
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            1.5,
+            5.5,
+            5.5
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        7.75,
+        7
+      ],
+      "to": [
+        9,
+        9.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.5,
+            2.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            2.5,
+            2.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            2.5,
+            2.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            2.5,
+            2.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            2.5,
+            2.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            2.5,
+            2.0,
+            4.5,
+            4.0
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        5.25,
+        8.25,
+        0.5
+      ],
+      "to": [
+        10.75,
+        13.75,
+        7
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          8
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            3.0,
+            10.0,
+            7.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            3.0,
+            10.0,
+            7.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            8.0,
+            1.0,
+            10.0,
+            7.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            1.0,
+            10.0,
+            7.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            1.0,
+            10.0,
+            3.0
+          ],
+          "texture": "#telescope",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            8.0,
+            5.5,
+            10.0,
+            7.5
+          ],
+          "texture": "#telescope",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        8.75,
+        7
+      ],
+      "to": [
+        10.25,
+        13.25,
+        13
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          8
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            3.0,
+            10.0,
+            7.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            8.0,
+            3.0,
+            10.0,
+            7.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            8.75,
+            1.5,
+            15.25,
+            6.5
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            8.75,
+            1.5,
+            15.25,
+            6.5
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            8.0,
+            1.0,
+            10.0,
+            3.0
+          ],
+          "texture": "#telescope",
+          "rotation": 90
+        },
+        "down": {
+          "uv": [
+            8.0,
+            5.5,
+            10.0,
+            7.5
+          ],
+          "texture": "#telescope",
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        7.5,
+        -1
+      ],
+      "to": [
+        11.5,
+        14.5,
+        0.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          8
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            0.5,
+            1.5,
+            7.5
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.5,
+            1.5,
+            7.5
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.5,
+            7.0,
+            2.0
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.5,
+            7.0,
+            2.0
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10,
+        13
+      ],
+      "to": [
+        9,
+        12,
+        14.75
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          8
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            1.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        9.5,
+        14.75
+      ],
+      "to": [
+        9.5,
+        12.5,
+        15.75
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11,
+          8
+        ],
+        "axis": "x",
+        "angle": 22.5
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            2.0,
+            0.0,
+            5.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            9.5,
+            14.5,
+            14.5
+          ],
+          "texture": "#telescope"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            0.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            0.0,
+            3.0,
+            3.0
+          ],
+          "texture": "#telescope"
+        },
+        "up": {
+          "uv": [
+            2.0,
+            0.0,
+            5.0,
+            1.0
+          ],
+          "texture": "#telescope"
+        },
+        "down": {
+          "uv": [
+            2.0,
+            0.0,
+            5.0,
+            1.0
+          ],
+          "texture": "#telescope"
+        }
+      }
+    }
+  ]
+}

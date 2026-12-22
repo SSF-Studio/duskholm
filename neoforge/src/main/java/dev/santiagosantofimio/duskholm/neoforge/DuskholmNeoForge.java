@@ -1,5 +1,8 @@
 package dev.santiagosantofimio.duskholm.neoforge;
 
+import dev.santiagosantofimio.duskholm.world.SkyShow;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import dev.santiagosantofimio.duskholm.command.DuskholmCommands;
@@ -20,6 +23,11 @@ public final class DuskholmNeoForge {
 		if (FMLEnvironment.getDist() == Dist.CLIENT) {
 			NeoForgeClient.register(modEventBus);
 		}
+		NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post event) -> {
+			if (event.getLevel() instanceof ServerLevel level) {
+				SkyShow.tick(level);
+			}
+		});
 		NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> DuskholmCommands.register(event.getDispatcher()));
 	}
 }
