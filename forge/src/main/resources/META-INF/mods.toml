@@ -7,7 +7,7 @@ logoFile = "assets/duskholm/icon.png"
 modId = "duskholm"
 version = "${version}"
 displayName = "Duskholm"
-authors = "Santiago Santofimio"
+authors = "SSF Studio"
 description = '''
 Un reino crepuscular con islas flotantes, flora luminosa y un jefe.
 '''
