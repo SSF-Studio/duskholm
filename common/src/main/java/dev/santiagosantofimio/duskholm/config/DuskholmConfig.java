@@ -43,6 +43,9 @@ public final class DuskholmConfig {
 		DEFAULTS.put("cryptPlateDamage", 4.0);
 		DEFAULTS.put("weaverHealth", 240.0);
 		DEFAULTS.put("weaverDamage", 9.0);
+		DEFAULTS.put("silkHookRange", 24.0);
+		DEFAULTS.put("silkHookCooldownTicks", 40);
+		DEFAULTS.put("cocoonHatchChance", 0.2);
 		DEFAULTS.put("peddlerMaxUses", 8);
 		DEFAULTS.put("peddlerHealth", 24.0);
 		DEFAULTS.put("skewerNightVisionSeconds", 30);
@@ -172,6 +175,18 @@ public final class DuskholmConfig {
 
 	public double weaverDamage() {
 		return values.get("weaverDamage").doubleValue();
+	}
+
+	public double silkHookRange() {
+		return Math.min(48.0, Math.max(4.0, values.get("silkHookRange").doubleValue()));
+	}
+
+	public int silkHookCooldownTicks() {
+		return Math.max(0, values.get("silkHookCooldownTicks").intValue());
+	}
+
+	public double cocoonHatchChance() {
+		return Math.min(1.0, Math.max(0.0, values.get("cocoonHatchChance").doubleValue()));
 	}
 
 	public double cryptPlateDamage() {

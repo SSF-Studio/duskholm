@@ -1,0 +1,93 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:mist_silk"
+    },
+    "title": {
+      "translate": "advancement.duskholm.no_masters.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.no_masters.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mire_matriarch": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "duskholm:mire_matriarch"
+            }
+          }
+        ]
+      }
+    },
+    "crypt_custodian": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "duskholm:crypt_custodian"
+            }
+          }
+        ]
+      }
+    },
+    "dusk_sovereign": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "duskholm:dusk_sovereign"
+            }
+          }
+        ]
+      }
+    },
+    "mist_weaver": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "duskholm:mist_weaver"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "mire_matriarch"
+    ],
+    [
+      "crypt_custodian"
+    ],
+    [
+      "dusk_sovereign"
+    ],
+    [
+      "mist_weaver"
+    ]
+  ],
+  "parent": "duskholm:mist_weaver",
+  "rewards": {
+    "experience": 500
+  }
+}

@@ -50,6 +50,7 @@ public final class ModRenderers {
 		creature(registrar, ModEntities.DUSK_PEDDLER, "dusk_peddler", DuskPeddlerModel::new, 0.5F, 1.0F);
 		creature(registrar, ModEntities.DUSK_SOVEREIGN, "dusk_sovereign", DuskSovereignModel::new, 1.2F, 1.6F);
 		creature(registrar, ModEntities.MIST_WEAVER, "mist_weaver", MistWeaverModel::new, 1.4F, 1.0F);
+		creature(registrar, ModEntities.MIST_SPIDERLING, "mist_spiderling", MistWeaverModel::new, 0.4F, 0.36F);
 		creature(registrar, ModEntities.CRYPT_CUSTODIAN, "crypt_custodian", CryptCustodianModel::new, 1.0F, 1.0F);
 		creature(registrar, ModEntities.MIRE_MATRIARCH, "mire_matriarch", MireMatriarchModel::new, 1.4F, 1.15F);
 		registrar.renderer(ModEntities.MIRE_LURKER, context -> new CreatureRenderer<MireLurkerEntity, MireLurkerModel>(
