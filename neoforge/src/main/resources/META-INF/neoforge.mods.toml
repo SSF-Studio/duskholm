@@ -8,7 +8,7 @@ modId = "duskholm"
 version = "${version}"
 displayName = "Duskholm"
 description = "Un reino crepuscular con islas flotantes, flora luminosa y un jefe."
-authors = "Santiago Santofimio"
+authors = "SSF Studio"
 
 [[dependencies.duskholm]]
 modId = "neoforge"

@@ -8,15 +8,15 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 | Minecraft | Loaders | Source |
 | --- | --- | --- |
-| 26.4 | Fabric, NeoForge | [26.4](https://github.com/santiagosantofimio/duskholm/tree/26.4) |
+| 26.4 | Fabric, NeoForge | [26.4](https://github.com/SSF-Studio/duskholm/tree/26.4) |
 
-| 26.3 | Fabric, NeoForge | [26.3](https://github.com/santiagosantofimio/duskholm/tree/26.3) |
-| 26.1.2 | Fabric, NeoForge | [26.1.2](https://github.com/santiagosantofimio/duskholm/tree/26.1.2) |
-| 1.21.11 | Fabric, NeoForge | [1.21.11](https://github.com/santiagosantofimio/duskholm/tree/1.21.11) |
-| 1.21.1 | Fabric, NeoForge | [main](https://github.com/santiagosantofimio/duskholm/tree/main) |
-| 1.20.1 | Fabric, Forge | [1.20.1](https://github.com/santiagosantofimio/duskholm/tree/1.20.1) |
-| 1.18.2 | Fabric, Forge | [1.18.2](https://github.com/santiagosantofimio/duskholm/tree/1.18.2) |
-| 1.16.5 | Fabric, Forge | [1.16.5](https://github.com/santiagosantofimio/duskholm/tree/1.16.5) |
+| 26.3 | Fabric, NeoForge | [26.3](https://github.com/SSF-Studio/duskholm/tree/26.3) |
+| 26.1.2 | Fabric, NeoForge | [26.1.2](https://github.com/SSF-Studio/duskholm/tree/26.1.2) |
+| 1.21.11 | Fabric, NeoForge | [1.21.11](https://github.com/SSF-Studio/duskholm/tree/1.21.11) |
+| 1.21.1 | Fabric, NeoForge | [main](https://github.com/SSF-Studio/duskholm/tree/main) |
+| 1.20.1 | Fabric, Forge | [1.20.1](https://github.com/SSF-Studio/duskholm/tree/1.20.1) |
+| 1.18.2 | Fabric, Forge | [1.18.2](https://github.com/SSF-Studio/duskholm/tree/1.18.2) |
+| 1.16.5 | Fabric, Forge | [1.16.5](https://github.com/SSF-Studio/duskholm/tree/1.16.5) |
 
 ## Features
 
