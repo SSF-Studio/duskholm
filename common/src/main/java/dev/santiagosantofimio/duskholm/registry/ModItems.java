@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import net.minecraft.world.item.DoubleHighBlockItem;
 import dev.santiagosantofimio.duskholm.item.SilkHookItem;
 import dev.santiagosantofimio.duskholm.item.MistLureItem;
 import net.minecraft.world.item.ItemNameBlockItem;
@@ -101,6 +102,7 @@ public final class ModItems {
 	public static Supplier<Item> VEIL_LANTERN;
 	public static Supplier<Item> MIST_LURE;
 	public static Supplier<Item> MIST_WEAVER_SPAWN_EGG;
+	public static Supplier<Item> STAR_FRAGMENT;
 	public static Supplier<Item> MIST_SILK;
 	public static Supplier<Item> SILK_HOOK;
 	public static Supplier<Item> SILK_COCOON;
@@ -128,6 +130,16 @@ public final class ModItems {
 
 	private static Item.Properties props() {
 		return new Item.Properties().tab(ModTabs.MAIN);
+	}
+
+	private static void woodItems(WoodSet set) {
+		set.parts().forEach((name, block) -> {
+			if (name.endsWith("_door")) {
+				item(name, () -> new DoubleHighBlockItem(block.get(), props()));
+			} else {
+				blockItem(name, block);
+			}
+		});
 	}
 
 	private static Supplier<Item> blockItem(String name, Supplier<Block> block) {
@@ -236,6 +248,12 @@ public final class ModItems {
 		GHOST_REED = blockItem("ghost_reed", ModBlocks.GHOST_REED);
 		GHOST_MOSS = blockItem("ghost_moss", ModBlocks.GHOST_MOSS);
 		GHOSTWOOD_LOG = blockItem("ghostwood_log", ModBlocks.GHOSTWOOD_LOG);
+		blockItem("ghostwood_planks", ModBlocks.GHOSTWOOD_PLANKS);
+		woodItems(ModBlocks.DUSKWOOD);
+		woodItems(ModBlocks.GHOSTWOOD);
+		STAR_FRAGMENT = item("star_fragment", () -> new Item(props().rarity(Rarity.UNCOMMON)));
+		blockItem("star_lantern", ModBlocks.STAR_LANTERN);
+		blockItem("telescope", ModBlocks.TELESCOPE);
 		HOLLOW_MOSS = blockItem("hollow_moss", ModBlocks.HOLLOW_MOSS);
 		HOLLOW_FUNGUS = blockItem("hollow_fungus", ModBlocks.HOLLOW_FUNGUS);
 		RUNE_STONE = blockItem("rune_stone", ModBlocks.RUNE_STONE);

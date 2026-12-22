@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "duskholm:block/star_lantern"
+    },
+    "hanging=true": {
+      "model": "duskholm:block/star_lantern_hanging"
+    }
+  }
+}

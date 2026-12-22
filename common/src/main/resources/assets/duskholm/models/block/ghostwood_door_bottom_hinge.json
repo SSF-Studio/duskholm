@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_rh",
+  "textures": {
+    "top": "duskholm:block/ghostwood_door_top",
+    "bottom": "duskholm:block/ghostwood_door_bottom"
+  }
+}

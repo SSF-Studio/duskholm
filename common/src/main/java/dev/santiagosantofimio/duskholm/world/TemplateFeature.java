@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.world;
 
+import net.minecraft.world.level.ChunkPos;
 import dev.santiagosantofimio.duskholm.registry.ModBlocks;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
@@ -71,12 +72,15 @@ public class TemplateFeature extends Feature<TemplateConfig> {
 	}
 
 	private static boolean isChosenChunk(long seed, int chunkX, int chunkZ, TemplateConfig config) {
-		int regionX = Math.floorDiv(chunkX, config.spacing);
-		int regionZ = Math.floorDiv(chunkZ, config.spacing);
+		ChunkPos chosen = chosenChunk(seed, Math.floorDiv(chunkX, config.spacing), Math.floorDiv(chunkZ, config.spacing), config);
+		return chunkX == chosen.x && chunkZ == chosen.z;
+	}
+
+	static ChunkPos chosenChunk(long seed, int regionX, int regionZ, TemplateConfig config) {
 		WorldgenRandom spread = new WorldgenRandom();
 		spread.setLargeFeatureWithSalt(seed, regionX, regionZ, config.salt);
 		int offsetX = spread.nextInt(config.spacing - config.separation);
 		int offsetZ = spread.nextInt(config.spacing - config.separation);
-		return chunkX == regionX * config.spacing + offsetX && chunkZ == regionZ * config.spacing + offsetZ;
+		return new ChunkPos(regionX * config.spacing + offsetX, regionZ * config.spacing + offsetZ);
 	}
 }

@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import net.minecraft.world.level.block.Lantern;
+import dev.santiagosantofimio.duskholm.block.TelescopeBlock;
 import dev.santiagosantofimio.duskholm.block.SilkCocoonBlock;
 import dev.santiagosantofimio.duskholm.block.DuskgrainCropBlock;
 import dev.santiagosantofimio.duskholm.block.StarrootCropBlock;
@@ -50,6 +52,11 @@ public final class ModBlocks {
 	public static Supplier<Block> SPECTRAL_LILY;
 	public static Supplier<Block> GHOST_MOSS;
 	public static Supplier<Block> GHOSTWOOD_LOG;
+	public static Supplier<Block> GHOSTWOOD_PLANKS;
+	public static Supplier<Block> TELESCOPE;
+	public static Supplier<Block> STAR_LANTERN;
+	public static WoodSet DUSKWOOD;
+	public static WoodSet GHOSTWOOD;
 	public static Supplier<Block> HOLLOW_MOSS;
 	public static Supplier<Block> HOLLOW_FUNGUS;
 	public static Supplier<Block> RUNE_STONE;
@@ -118,6 +125,14 @@ public final class ModBlocks {
 				.instabreak().sound(SoundType.VINE)));
 		GHOSTWOOD_LOG = block("ghostwood_log", () -> new RotatedPillarBlock(Properties.of(Material.WOOD, MaterialColor.COLOR_LIGHT_GRAY)
 				.strength(2.0F).sound(SoundType.WOOD)));
+		GHOSTWOOD_PLANKS = block("ghostwood_planks", () -> new Block(Properties.of(Material.WOOD, MaterialColor.COLOR_LIGHT_GRAY)
+				.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+		TELESCOPE = block("telescope", () -> new TelescopeBlock(Properties.of(Material.METAL, MaterialColor.COLOR_PURPLE)
+				.strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+		STAR_LANTERN = block("star_lantern", () -> new Lantern(Properties.of(Material.METAL, MaterialColor.COLOR_LIGHT_BLUE)
+				.strength(3.5F).sound(SoundType.LANTERN).noOcclusion().lightLevel(state -> 15)));
+		DUSKWOOD = WoodSet.register("duskwood", MaterialColor.COLOR_BLUE, DUSKWOOD_PLANKS);
+		GHOSTWOOD = WoodSet.register("ghostwood", MaterialColor.COLOR_LIGHT_GRAY, GHOSTWOOD_PLANKS);
 		HOLLOW_MOSS = block("hollow_moss", () -> new Block(Properties.of(Material.GRASS, MaterialColor.COLOR_BLUE).strength(0.6F).sound(SoundType.GRASS)));
 		HOLLOW_FUNGUS = block("hollow_fungus", () -> new GloamGrassBlock(Properties.of(Material.PLANT, MaterialColor.COLOR_CYAN).noCollission()
 				.instabreak().sound(SoundType.FUNGUS).lightLevel(state -> 9)));

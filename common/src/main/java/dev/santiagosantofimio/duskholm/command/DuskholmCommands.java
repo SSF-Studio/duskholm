@@ -1,5 +1,13 @@
 package dev.santiagosantofimio.duskholm.command;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import dev.santiagosantofimio.duskholm.block.TelescopeBlock;
+import dev.santiagosantofimio.duskholm.world.DuskholmDimensions;
+import dev.santiagosantofimio.duskholm.world.SkyEvent;
+import dev.santiagosantofimio.duskholm.world.StarMaps;
+import dev.santiagosantofimio.duskholm.world.SkyShow;
 import com.mojang.brigadier.CommandDispatcher;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.world.DuskholmSavedData;
@@ -21,6 +29,16 @@ public final class DuskholmCommands {
 							context.getSource().sendSuccess(new TranslatableComponent("command.duskholm.reload"), true);
 							return 1;
 						}))
+				.then(Commands.literal("sky")
+						.requires(source -> source.hasPermission(2))
+						.executes(context -> {
+							context.getSource().sendSuccess(TelescopeBlock.forecast(DuskholmSavedData.get(context.getSource().getServer()).sky()), false);
+							return 1;
+						})
+						.then(Commands.literal("starfall").executes(context -> sky(context.getSource(), SkyEvent.STARFALL)))
+						.then(Commands.literal("eclipse").executes(context -> sky(context.getSource(), SkyEvent.ECLIPSE)))
+						.then(Commands.literal("clear").executes(context -> sky(context.getSource(), SkyEvent.NONE))))
+				.then(places())
 				.then(Commands.literal("status")
 						.requires(source -> source.hasPermission(2))
 						.executes(context -> {
@@ -28,5 +46,37 @@ public final class DuskholmCommands {
 							context.getSource().sendSuccess(new TranslatableComponent("command.duskholm.status", defeated), false);
 							return defeated;
 						})));
+	}
+
+	private static LiteralArgumentBuilder<CommandSourceStack> places() {
+		LiteralArgumentBuilder<CommandSourceStack> places = Commands.literal("locate")
+				.requires(source -> source.hasPermission(2));
+		for (String target : StarMaps.TARGETS) {
+			places.then(Commands.literal(target).executes(context -> locate(context.getSource(), target)));
+		}
+		return places;
+	}
+
+	private static int locate(CommandSourceStack source, String target) {
+		ServerLevel level = source.getServer().getLevel(DuskholmDimensions.DUSKHOLM);
+		BlockPos place = level == null ? null
+				: StarMaps.find(level, new BlockPos((int) source.getPosition().x, 64, (int) source.getPosition().z), target,
+						DuskholmConfig.get().starMapRadius(), false);
+		if (place == null) {
+			source.sendFailure(new TranslatableComponent("command.duskholm.locate_nothing", target));
+			return 0;
+		}
+		source.sendSuccess(new TranslatableComponent("command.duskholm.locate", target, place.getX(), place.getZ()), false);
+		return 1;
+	}
+
+	private static int sky(CommandSourceStack source, SkyEvent event) {
+		ServerLevel level = source.getServer().getLevel(DuskholmDimensions.DUSKHOLM);
+		if (level == null) {
+			return 0;
+		}
+		SkyShow.force(level, event);
+		source.sendSuccess(new TranslatableComponent("command.duskholm.sky_" + event.key()), true);
+		return 1;
 	}
 }

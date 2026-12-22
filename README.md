@@ -26,6 +26,8 @@ Install it on both the client and the server. It needs no other mod besides the 
 - Creatures: Glimmerhen, the rideable Gloomhorn, the Dusk Ray, the Prism Beetle, the Marsh Wisp, the Lamp Snail, and the hostile Shade and Mire Lurker, each with its own model and ability.
 - Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures, the Veiled Crypt and the Weaver's Lair, each with its own loot, Star Seal and advancement.
 - Small ruins with loot, the nest of the Mire Matriarch and a fortress guarded by the Dusk Sovereign boss.
+- Sky events: Star showers that leave Star Fragments and eclipses that call more creatures. The Telescope of the Crystal Observatory announces them and trades fragments for star maps.
+- Full Duskwood and Ghostwood building sets and the Star Lantern.
 - Advancements, a JSON config and the `/duskholm` command.
 
 ## Getting in
@@ -78,6 +80,17 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | silkHookRange | 24.0 | Reach of the Silk Hook, in blocks (4 to 48) |
 | silkHookCooldownTicks | 40 | Wait between uses of the Silk Hook, in ticks |
 | cocoonHatchChance | 0.2 | Chance for a broken Silk Cocoon to hatch (0 to 1) |
+| skyEventMinMinutes | 15.0 | Shortest wait between sky events, in minutes with someone in Duskholm |
+| skyEventMaxMinutes | 30.0 | Longest wait between sky events |
+| starfallWeight | 3 | How likely the next event is a star shower (0 turns it off) |
+| eclipseWeight | 1 | How likely the next event is an eclipse (0 turns it off) |
+| starfallSeconds | 75 | Length of a star shower |
+| starfallIntervalTicks | 60 | Ticks between stars landing near each player |
+| eclipseSeconds | 180 | Length of an eclipse |
+| eclipseSpawnIntervalTicks | 100 | Ticks between creatures called by an eclipse, per player |
+| eclipseCreatureCap | 8 | An eclipse calls no more creatures with this many monsters near the player |
+| starMapCost | 3 | Star Fragments for a star map |
+| starMapRadius | 32 | How far the Telescope looks for a structure |
 
 ## Commands
 

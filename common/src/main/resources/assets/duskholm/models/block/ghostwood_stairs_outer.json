@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "duskholm:block/ghostwood_planks",
+    "top": "duskholm:block/ghostwood_planks",
+    "side": "duskholm:block/ghostwood_planks"
+  }
+}
