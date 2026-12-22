@@ -8,6 +8,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 
 | Minecraft | Loaders | Source |
 | --- | --- | --- |
+| 26.4 | Fabric, NeoForge | [26.4](https://github.com/santiagosantofimio/duskholm/tree/26.4) |
 | 26.3 | Fabric, NeoForge | [26.3](https://github.com/santiagosantofimio/duskholm/tree/26.3) |
 | 26.1.2 | Fabric, NeoForge | [26.1.2](https://github.com/santiagosantofimio/duskholm/tree/26.1.2) |
 | 1.21.11 | Fabric, NeoForge | [1.21.11](https://github.com/santiagosantofimio/duskholm/tree/1.21.11) |
@@ -23,7 +24,7 @@ Install it on both the client and the server. It needs no other mod besides the 
 - Duskwood trees, glow blooms, dusk stone and soil, crystal blocks.
 - Duskite ore, ingots, a full set of tools and armor, and the Sovereign upgrade.
 - Creatures: Glimmerhen, the rideable Gloomhorn, the Dusk Ray, the Prism Beetle, the Marsh Wisp, the Lamp Snail, and the hostile Shade and Mire Lurker, each with its own model and ability.
-- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures and the Veiled Crypt, each with its own loot, Star Seal and advancement.
+- Biome plants, giant trees and mushrooms, crystal spires, and the Lantern Shrine, Crystal Observatory, Stilt Hut, Watchtower, Ruined Library, Sunken Graveyard and Wanderer Camp structures, the Veiled Crypt and the Weaver's Lair, each with its own loot, Star Seal and advancement.
 - Small ruins with loot, the nest of the Mire Matriarch and a fortress guarded by the Dusk Sovereign boss.
 - Advancements, a JSON config and the `/duskholm` command.
 
@@ -70,6 +71,14 @@ The file `config/duskholm.json` is created on first start. Missing keys are adde
 | custodianHealth | 160.0 | Health of the Crypt Custodian |
 | custodianDamage | 8.0 | Melee damage of the Crypt Custodian |
 | cryptPlateDamage | 4.0 | Damage of a Crypt Plate |
+| peddlerMaxUses | 8 | Uses of each Dusk Peddler trade |
+| peddlerHealth | 24.0 | Health of the Dusk Peddler |
+| skewerNightVisionSeconds | 30 | Night vision from a Starroot Skewer |
+| weaverHealth | 240.0 | Health of the Mist Weaver |
+| weaverDamage | 9.0 | Melee damage of the Mist Weaver |
+| silkHookRange | 24.0 | Reach of the Silk Hook, in blocks (4 to 48) |
+| silkHookCooldownTicks | 40 | Wait between uses of the Silk Hook, in ticks |
+| cocoonHatchChance | 0.2 | Chance for a broken Silk Cocoon to hatch (0 to 1) |
 
 ## Commands
 

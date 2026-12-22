@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import net.minecraft.world.level.block.state.BlockState;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
@@ -117,16 +118,16 @@ public class MarshWispEntity extends Mob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.AMETHYST_BLOCK_CHIME;
+		return ModSounds.MARSH_WISP.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.SOUL_ESCAPE.value();
+		return ModSounds.MARSH_WISP.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.SOUL_ESCAPE.value();
+		return ModSounds.MARSH_WISP.death().get();
 	}
 }
