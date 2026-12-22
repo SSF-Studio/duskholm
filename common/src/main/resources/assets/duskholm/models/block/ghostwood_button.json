@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "duskholm:block/ghostwood_planks"
+  }
+}

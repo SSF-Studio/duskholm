@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.config;
 
+import dev.santiagosantofimio.duskholm.world.SkyCalendar;
+import dev.santiagosantofimio.duskholm.world.SkyEvent;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -14,7 +16,7 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public final class DuskholmConfig {
+public final class DuskholmConfig implements SkyCalendar.Rules {
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final Map<String, Number> DEFAULTS = new LinkedHashMap<>();
@@ -43,6 +45,17 @@ public final class DuskholmConfig {
 		DEFAULTS.put("cryptPlateDamage", 4.0);
 		DEFAULTS.put("weaverHealth", 240.0);
 		DEFAULTS.put("weaverDamage", 9.0);
+		DEFAULTS.put("skyEventMinMinutes", 15.0);
+		DEFAULTS.put("skyEventMaxMinutes", 30.0);
+		DEFAULTS.put("starfallWeight", 3);
+		DEFAULTS.put("eclipseWeight", 1);
+		DEFAULTS.put("starfallSeconds", 75);
+		DEFAULTS.put("starfallIntervalTicks", 60);
+		DEFAULTS.put("eclipseSeconds", 180);
+		DEFAULTS.put("eclipseSpawnIntervalTicks", 100);
+		DEFAULTS.put("eclipseCreatureCap", 8);
+		DEFAULTS.put("starMapCost", 3);
+		DEFAULTS.put("starMapRadius", 32);
 		DEFAULTS.put("silkHookRange", 24.0);
 		DEFAULTS.put("silkHookCooldownTicks", 40);
 		DEFAULTS.put("cocoonHatchChance", 0.2);
@@ -187,6 +200,49 @@ public final class DuskholmConfig {
 
 	public double cocoonHatchChance() {
 		return Math.min(1.0, Math.max(0.0, values.get("cocoonHatchChance").doubleValue()));
+	}
+
+	@Override
+	public int minWait() {
+		return Math.max(20, (int) (values.get("skyEventMinMinutes").doubleValue() * 1200.0));
+	}
+
+	@Override
+	public int maxWait() {
+		return Math.max(minWait(), (int) (values.get("skyEventMaxMinutes").doubleValue() * 1200.0));
+	}
+
+	@Override
+	public int weight(SkyEvent event) {
+		if (event == SkyEvent.NONE) {
+			return 0;
+		}
+		return Math.min(1000, Math.max(0, values.get(event == SkyEvent.STARFALL ? "starfallWeight" : "eclipseWeight").intValue()));
+	}
+
+	@Override
+	public int duration(SkyEvent event) {
+		return Math.max(5, values.get(event == SkyEvent.ECLIPSE ? "eclipseSeconds" : "starfallSeconds").intValue()) * 20;
+	}
+
+	public int starfallIntervalTicks() {
+		return Math.max(5, values.get("starfallIntervalTicks").intValue());
+	}
+
+	public int eclipseSpawnIntervalTicks() {
+		return Math.max(20, values.get("eclipseSpawnIntervalTicks").intValue());
+	}
+
+	public int eclipseCreatureCap() {
+		return Math.min(64, Math.max(0, values.get("eclipseCreatureCap").intValue()));
+	}
+
+	public int starMapCost() {
+		return Math.min(64, Math.max(1, values.get("starMapCost").intValue()));
+	}
+
+	public int starMapRadius() {
+		return Math.min(100, Math.max(4, values.get("starMapRadius").intValue()));
 	}
 
 	public double cryptPlateDamage() {

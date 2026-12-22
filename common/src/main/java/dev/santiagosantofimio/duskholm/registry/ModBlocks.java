@@ -1,5 +1,7 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import net.minecraft.world.level.block.LanternBlock;
+import dev.santiagosantofimio.duskholm.block.TelescopeBlock;
 import dev.santiagosantofimio.duskholm.block.SilkCocoonBlock;
 import dev.santiagosantofimio.duskholm.block.DuskgrainCropBlock;
 import dev.santiagosantofimio.duskholm.block.StarrootCropBlock;
@@ -65,6 +67,11 @@ public final class ModBlocks {
 	public static Supplier<Block> SPECTRAL_LILY;
 	public static Supplier<Block> GHOST_MOSS;
 	public static Supplier<Block> GHOSTWOOD_LOG;
+	public static Supplier<Block> GHOSTWOOD_PLANKS;
+	public static Supplier<Block> TELESCOPE;
+	public static Supplier<Block> STAR_LANTERN;
+	public static WoodSet DUSKWOOD;
+	public static WoodSet GHOSTWOOD;
 	public static Supplier<Block> HOLLOW_MOSS;
 	public static Supplier<Block> HOLLOW_FUNGUS;
 	public static Supplier<Block> RUNE_STONE;
@@ -72,7 +79,7 @@ public final class ModBlocks {
 	private ModBlocks() {
 	}
 
-	private static Properties props(String name) {
+	static Properties props(String name) {
 		return Properties.of().setId(ResourceKey.create(Registries.BLOCK, DuskholmMod.id(name)));
 	}
 
@@ -135,6 +142,14 @@ public final class ModBlocks {
 				.instabreak().sound(SoundType.CAVE_VINES)));
 		GHOSTWOOD_LOG = block("ghostwood_log", properties -> new RotatedPillarBlock(properties.mapColor(MapColor.COLOR_LIGHT_GRAY)
 				.strength(2.0F).sound(SoundType.WOOD)));
+		GHOSTWOOD_PLANKS = block("ghostwood_planks", properties -> new Block(properties.mapColor(MapColor.COLOR_LIGHT_GRAY)
+				.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+		TELESCOPE = block("telescope", properties -> new TelescopeBlock(properties.mapColor(MapColor.COLOR_PURPLE)
+				.strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+		STAR_LANTERN = block("star_lantern", properties -> new LanternBlock(properties.mapColor(MapColor.COLOR_LIGHT_BLUE)
+				.strength(3.5F).sound(SoundType.LANTERN).noOcclusion().lightLevel(state -> 15)));
+		DUSKWOOD = WoodSet.register("duskwood", MapColor.COLOR_BLUE, DUSKWOOD_PLANKS);
+		GHOSTWOOD = WoodSet.register("ghostwood", MapColor.COLOR_LIGHT_GRAY, GHOSTWOOD_PLANKS);
 		HOLLOW_MOSS = block("hollow_moss", properties -> new Block(properties.mapColor(MapColor.COLOR_BLUE).strength(0.6F).sound(SoundType.MOSS)));
 		HOLLOW_FUNGUS = block("hollow_fungus", properties -> new GloamGrassBlock(properties.mapColor(MapColor.COLOR_CYAN).noCollision()
 				.instabreak().sound(SoundType.FUNGUS).offsetType(BlockBehaviour.OffsetType.XZ).lightLevel(state -> 9)));
