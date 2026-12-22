@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:silk_cocoon"
+    },
+    "title": {
+      "translate": "advancement.duskholm.seal_mist_lair.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.seal_mist_lair.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:star_seal",
+            "predicates": {
+              "minecraft:custom_data": "{duskholm_seal:\"mist_lair\"}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:seal_watchtower"
+}
