@@ -2,7 +2,7 @@
 
 ![Description](https://cdn.modrinth.com/data/cached_images/8af340f75bd0ff4e2a8206243d33eb0b20d7250c.jpeg)
 
-Duskholm adds a new dimension to Minecraft: a twilight realm of floating islands above a low sea of mist. Raise a Star Altar, wait for night and cross over. On the other side wait glowing forests, crystal plains and haunted swamps, strange creatures, ruins full of loot, a trapped crypt, duskite gear and the Dusk Sovereign in its fortress.
+Duskholm adds a new dimension to Minecraft: a twilight realm of floating islands above a low sea of mist. Raise a Star Altar, wait for night and cross over. On the other side wait glowing forests, crystal plains and haunted swamps, strange creatures, ruins full of loot, a trapped crypt, the web-covered lair of the Mist Weaver, duskite gear and the Dusk Sovereign in its fortress.
 
 ![Getting there](https://cdn.modrinth.com/data/cached_images/b1a1f18b2fcfad70b2d2ee387df929b1d932b7c8.jpeg)
 
@@ -28,6 +28,8 @@ The altar you arrive at stays charged, so you can always go back.
 
 The **Veiled Crypt** is a large dungeon with a trapped corridor, a puzzle room where three sigils must be lit in order, a treasure room and a sealed boss chamber.
 
+The **Weaver's Lair** is a ring of stone fangs covered in webs, found in the Gloaming Grove and the Crystal Plain. Break its Silk Cocoons for loot, but some of them hatch. The chest holds a Star Seal and a Mist Lure.
+
 You will also come across Wanderer Camps, ancient ruins and the fortress of the Dusk Sovereign.
 
 ![Creatures and bosses](https://cdn.modrinth.com/data/cached_images/8201a7dd1d1e9e0c4d7c9ee313828e9fac21f5d0.jpeg)
@@ -46,7 +48,8 @@ Every creature has its own model, texture and sounds.
 - **Dusk Peddler:** A wandering merchant who lives in every Wanderer Camp. Trade Dusk Shards for seeds, food and glow blooms, or sell him your harvest.
 - **Crypt Custodian** (mini boss): Guards the Veiled Crypt. Slams the ground and calls Shades when hurt. Drops the Veil Lantern, a relic that gives night vision.
 - **Dusk Sovereign** (boss): Drops 4 Sovereign Cores. Each one upgrades a duskite armor piece and keeps its enchantments. The full set removes fall damage and grants night vision.
-- **Mist Weaver** (boss): A giant fog spider for after the Sovereign. Its mist pulse darkens and slows, its silk line drags you in, and below half health it calls cave spiders. Drops the Mist Lure, a charm that calls it again.
+- **Mist Weaver** (boss): A giant fog spider for after the Sovereign. Its mist pulse darkens and slows, its silk line drags you in, and below half health it calls its brood. Drops Mist Silk and the Mist Lure, a charm that calls it again.
+- **Mist Spiderling:** The brood of the Mist Weaver. Guards the lair and slows what it bites.
 
 ![Features](https://cdn.modrinth.com/data/cached_images/ee16345643f7c86a0256f0f67e2f81733b95b5a5.jpeg)
 
@@ -54,6 +57,7 @@ Every creature has its own model, texture and sounds.
 - **Safe arrival:** You never appear inside a block or over the void.
 - **Life in the realm:** Grow Starroot and Duskgrain on farmland, then cook Starroot Skewers (night vision), Duskgrain Loaves and Roasted Starroot. The Wanderer Camps come with their own farm plots.
 - **Mist Lure:** Craft it with cobwebs, Duskite Ingots and a Dusk Shard, then use it on the ground in Duskholm to call the Mist Weaver.
+- **Silk Hook:** Craft it from Mist Silk, aim at a block up to 24 blocks away and pull yourself there. Sneak to let go.
 - **Progression:** Duskite ore, tools and armor, then the Sovereign upgrade, with their own advancements.
 - **Multiplayer ready:** Altars and boss victories are saved with the world.
 - **Configurable:** Settings live in `config/duskholm.json`. Apply them with `/duskholm reload`.
@@ -67,7 +71,7 @@ Every creature has its own model, texture and sounds.
 
 On 1.16.5, which has no amethyst, quartz replaces it, the pillar uses 1 lapis block over 2 quartz blocks, there are no Veiled Hollows and the crypt is built on the islands instead.
 
-**En español:** Duskholm añade un reino crepuscular de islas flotantes. Se entra de noche con el Altar Estelar y cuatro Pilares de Constelación. Tiene biomas, estructuras, criaturas propias, equipo de duskita y dos jefes, con todos los textos en español. Se instala en cliente y servidor.
+**En español:** Duskholm añade un reino crepuscular de islas flotantes. Se entra de noche con el Altar Estelar y cuatro Pilares de Constelación. Tiene biomas, estructuras, criaturas propias, equipo de duskita, la guarida de la Tejedora, un gancho de seda y cuatro jefes, con todos los textos en español. Se instala en cliente y servidor.
 
 ![Community](https://cdn.modrinth.com/data/cached_images/b59f5fb7a9025c7f1cdb32673ca047279204b63b.jpeg)
 

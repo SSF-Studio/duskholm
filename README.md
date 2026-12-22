@@ -9,7 +9,6 @@ Install it on both the client and the server. It needs no other mod besides the 
 | Minecraft | Loaders | Source |
 | --- | --- | --- |
 | 26.4 | Fabric, NeoForge | [26.4](https://github.com/SSF-Studio/duskholm/tree/26.4) |
-
 | 26.3 | Fabric, NeoForge | [26.3](https://github.com/SSF-Studio/duskholm/tree/26.3) |
 | 26.1.2 | Fabric, NeoForge | [26.1.2](https://github.com/SSF-Studio/duskholm/tree/26.1.2) |
 | 1.21.11 | Fabric, NeoForge | [1.21.11](https://github.com/SSF-Studio/duskholm/tree/1.21.11) |
