@@ -393,5 +393,37 @@
         "pitch": 0.6
       }
     ]
+  },
+  "star_fall": {
+    "subtitle": "subtitles.duskholm.star_fall",
+    "sounds": [
+      {
+        "name": "duskholm:star_fall"
+      }
+    ]
+  },
+  "star_impact": {
+    "subtitle": "subtitles.duskholm.star_impact",
+    "sounds": [
+      {
+        "name": "duskholm:star_impact"
+      }
+    ]
+  },
+  "eclipse_rise": {
+    "subtitle": "subtitles.duskholm.eclipse_rise",
+    "sounds": [
+      {
+        "name": "duskholm:eclipse_rise"
+      }
+    ]
+  },
+  "telescope": {
+    "subtitle": "subtitles.duskholm.telescope",
+    "sounds": [
+      {
+        "name": "duskholm:telescope"
+      }
+    ]
   }
 }

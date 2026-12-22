@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.8.0
+
+- Sky events in Duskholm. They need someone in the realm, never break blocks and leave the terrain as it was, so they also work in existing worlds.
+- Star showers: stars streak across the sky and some land near you, leaving Star Fragments that glow where they fell.
+- Eclipses: the sky goes dark for three minutes, more creatures come out, and the ones you defeat can drop extra Dusk Shards, Star Fragments and Duskite Ingots.
+- The Telescope, found in the Crystal Observatory or crafted. Use it to learn which event comes next and when, or use it with three Star Fragments in hand to get a star map to a structure of the realm.
+- Full Duskwood and Ghostwood sets: stairs, slabs, fences, fence gates, doors, trapdoors, pressure plates and buttons. Ghostwood has its own planks, so its logs no longer turn into Duskwood Planks.
+- The Star Lantern, crafted from a Star Fragment and iron nuggets.
+- Four new advancements, four new sounds with subtitles, and the command `/duskholm sky`, which shows the forecast or starts and clears an event. `/duskholm locate` finds a structure, also on 1.18.2 and 1.16.5.
+- New config keys for how often events come, how long they last and what they do. Set starfallWeight or eclipseWeight to 0 to turn that event off.
+- Observatories that were already generated have no Telescope. Craft one instead.
+
 ## 1.7.0
 
 - The Weaver's Lair: a web-covered ring of stone fangs in the Gloaming Grove and the Crystal Plain, with an open arena, its own loot, a Star Seal and a Mist Lure in the chest.

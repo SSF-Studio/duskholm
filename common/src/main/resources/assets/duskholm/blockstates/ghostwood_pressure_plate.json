@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "duskholm:block/ghostwood_pressure_plate"
+    },
+    "powered=true": {
+      "model": "duskholm:block/ghostwood_pressure_plate_down"
+    }
+  }
+}

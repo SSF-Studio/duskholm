@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FIC",
+    " P ",
+    "S S"
+  ],
+  "key": {
+    "F": "duskholm:star_fragment",
+    "I": "duskholm:duskite_ingot",
+    "C": "duskholm:dusk_crystal_block",
+    "P": "duskholm:duskwood_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "duskholm:telescope",
+    "count": 1
+  }
+}
