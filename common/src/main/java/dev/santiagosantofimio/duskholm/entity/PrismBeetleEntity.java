@@ -94,17 +94,17 @@ public class PrismBeetleEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return ModSounds.GLOOMHORN.ambient().get();
+		return ModSounds.PRISM_BEETLE.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.AMETHYST_BLOCK_BREAK;
+		return ModSounds.PRISM_BEETLE.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return ModSounds.GLOOMHORN.death().get();
+		return ModSounds.PRISM_BEETLE.death().get();
 	}
 
 	@Override

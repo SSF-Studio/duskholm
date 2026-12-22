@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "duskholm:mist_lair",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 6,
+    "salt": 2718281,
+    "exclusion_zone": {
+      "other_set": "duskholm:wanderer_camp",
+      "chunk_count": 2
+    }
+  }
+}
