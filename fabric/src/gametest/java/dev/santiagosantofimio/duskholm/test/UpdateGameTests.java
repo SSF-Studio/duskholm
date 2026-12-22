@@ -180,7 +180,7 @@ public class UpdateGameTests implements FabricGameTest {
 	public void structureChestsGrantSealsAndRelics(GameTestHelper helper) {
 		ServerPlayer player = survivalPlayer(helper);
 		List<String> structures = List.of("ruins", "wanderer_camp", "watchtower", "lantern_shrine", "ruined_library",
-				"crystal_observatory", "sunken_graveyard", "stilt_hut", "matriarch_nest", "fortress", "crypt");
+				"crystal_observatory", "sunken_graveyard", "stilt_hut", "matriarch_nest", "fortress", "crypt", "mist_lair");
 		Set<Item> relics = new HashSet<>();
 		for (String structure : structures) {
 			LootTable table = helper.getLevel().getServer().reloadableRegistries()
@@ -333,9 +333,12 @@ public class UpdateGameTests implements FabricGameTest {
 		dev.santiagosantofimio.duskholm.entity.MistWeaverEntity weaver = helper.spawnWithNoFreeWill(ModEntities.MIST_WEAVER.get(), new BlockPos(4, 2, 4));
 		helper.assertTrue(weaver.getMaxHealth() == 240.0F, "health " + weaver.getMaxHealth());
 		net.minecraft.world.entity.monster.Zombie target = victim(helper, 8, 4);
+		target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(400.0);
+		target.setHealth(400.0F);
 		weaver.setTarget(target);
 		helper.succeedWhen(() -> {
-			helper.assertTrue(target.hasEffect(MobEffects.DARKNESS), "the mist pulse should darken nearby creatures");
+			weaver.setTarget(target);
+			helper.assertTrue(target.hasEffect(MobEffects.DARKNESS), "the mist pulse should darken nearby creatures, alive " + target.isAlive() + ", target " + weaver.getTarget());
 			weaver.discard();
 			target.discard();
 		});
@@ -348,7 +351,8 @@ public class UpdateGameTests implements FabricGameTest {
 		weaver.setHealth(weaver.getMaxHealth() * 0.3F);
 		weaver.setTarget(target);
 		helper.succeedWhen(() -> {
-			helper.assertTrue(!helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.CaveSpider.class, weaver.getBoundingBox().inflate(20.0)).isEmpty(), "no brood yet");
+			weaver.setTarget(target);
+			helper.assertTrue(!helper.getLevel().getEntitiesOfClass(dev.santiagosantofimio.duskholm.entity.MistSpiderlingEntity.class, weaver.getBoundingBox().inflate(20.0)).isEmpty(), "no brood yet");
 			weaver.discard();
 			target.discard();
 		});
@@ -375,6 +379,7 @@ public class UpdateGameTests implements FabricGameTest {
 		custodian.setTarget(target);
 		float health = target.getMaxHealth();
 		helper.succeedWhen(() -> {
+			custodian.setTarget(target);
 			helper.assertTrue(target.getHealth() < health, "the slam should hurt nearby creatures");
 			custodian.discard();
 			target.discard();
@@ -387,6 +392,7 @@ public class UpdateGameTests implements FabricGameTest {
 		net.minecraft.world.entity.monster.Zombie target = victim(helper, 6, 4);
 		custodian.setTarget(target);
 		helper.succeedWhen(() -> {
+			custodian.setTarget(target);
 			helper.assertTrue(custodian.isSlamming(), "waiting for the wind-up");
 			float before = custodian.getHealth();
 			custodian.invulnerableTime = 0;
@@ -405,6 +411,7 @@ public class UpdateGameTests implements FabricGameTest {
 		custodian.setTarget(target);
 		custodian.setHealth(custodian.getMaxHealth() * 0.4F);
 		helper.succeedWhen(() -> {
+			custodian.setTarget(target);
 			List<ShadeEntity> shades = helper.getLevel().getEntitiesOfClass(ShadeEntity.class,
 					custodian.getBoundingBox().inflate(12.0));
 			helper.assertTrue(!shades.isEmpty(), "a hurt custodian should call shades");

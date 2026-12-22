@@ -6,6 +6,7 @@ import dev.santiagosantofimio.duskholm.entity.PrismBeetleEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskRayEntity;
 import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
 import dev.santiagosantofimio.duskholm.entity.MistWeaverEntity;
+import dev.santiagosantofimio.duskholm.entity.MistSpiderlingEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskPeddlerEntity;
 import dev.santiagosantofimio.duskholm.DuskholmMod;
 import dev.santiagosantofimio.duskholm.entity.DuskSovereignEntity;
@@ -36,6 +37,7 @@ public final class ModEntities {
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
 	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
 	public static Supplier<EntityType<MistWeaverEntity>> MIST_WEAVER;
+	public static Supplier<EntityType<MistSpiderlingEntity>> MIST_SPIDERLING;
 	public static Supplier<EntityType<DuskPeddlerEntity>> DUSK_PEDDLER;
 
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
@@ -76,6 +78,10 @@ public final class ModEntities {
 		MIST_WEAVER = platform.registerEntityType("mist_weaver", () -> EntityType.Builder
 				.of(MistWeaverEntity::new, MobCategory.MONSTER).sized(2.2F, 1.4F).clientTrackingRange(12)
 				.build(DuskholmMod.id("mist_weaver").toString()));
+		MIST_SPIDERLING = platform.registerEntityType("mist_spiderling", () -> EntityType.Builder
+				.of(MistSpiderlingEntity::new, MobCategory.MONSTER).sized(0.8F, 0.55F).clientTrackingRange(8)
+				.build(DuskholmMod.id("mist_spiderling").toString()));
+		platform.registerAttributes(MIST_SPIDERLING, MistSpiderlingEntity::createAttributes);
 		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
 		platform.registerAttributes(MIST_WEAVER, MistWeaverEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);

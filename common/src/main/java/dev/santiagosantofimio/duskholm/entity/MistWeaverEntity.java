@@ -1,13 +1,13 @@
 package dev.santiagosantofimio.duskholm.entity;
 
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
@@ -15,7 +15,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -26,7 +25,6 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -128,15 +126,15 @@ public class MistWeaverEntity extends Monster {
 		}
 		if (--mistCooldown <= 0) {
 			mistWindup = MIST_WINDUP_TICKS;
-			level.playSound(null, blockPosition(), SoundEvents.SPIDER_AMBIENT, SoundSource.HOSTILE, 1.4F, 0.5F);
+			level.playSound(null, blockPosition(), ModSounds.MIST_WEAVER.ambient().get(), SoundSource.HOSTILE, 1.4F, 0.7F);
 		}
 	}
 
 	private void pulse(ServerLevel level) {
-		level.playSound(null, blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 0.6F, 1.4F);
+		level.playSound(null, blockPosition(), ModSounds.WEAVER_PULSE.get(), SoundSource.HOSTILE, 1.4F, 1.0F);
 		level.sendParticles(ParticleTypes.SQUID_INK, getX(), getY() + 1.0, getZ(), 40, MIST_RADIUS * 0.4, 0.8, MIST_RADIUS * 0.4, 0.02);
 		for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(MIST_RADIUS),
-				entity -> entity != this && !(entity instanceof CaveSpider) && !(entity instanceof MistWeaverEntity))) {
+				entity -> entity != this && !(entity instanceof MistSpiderlingEntity) && !(entity instanceof MistWeaverEntity))) {
 			victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
 			victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0), this);
 			victim.hurt(damageSources().mobAttack(this), (float) getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.4F);
@@ -156,7 +154,7 @@ public class MistWeaverEntity extends Monster {
 			return;
 		}
 		webCooldown = WEB_INTERVAL_TICKS;
-		level.playSound(null, blockPosition(), SoundEvents.SPIDER_HURT, SoundSource.HOSTILE, 1.0F, 1.6F);
+		level.playSound(null, blockPosition(), ModSounds.SILK_HOOK.get(), SoundSource.HOSTILE, 1.2F, 0.7F);
 		Vec3 pull = position().subtract(target.position()).normalize().scale(1.1);
 		target.setDeltaMovement(pull.x, 0.35, pull.z);
 		target.hurtMarked = true;
@@ -174,30 +172,24 @@ public class MistWeaverEntity extends Monster {
 			return;
 		}
 		broodCooldown = BROOD_INTERVAL_TICKS;
-		int nearby = level.getEntitiesOfClass(CaveSpider.class, getBoundingBox().inflate(20.0)).size();
+		int nearby = level.getEntitiesOfClass(MistSpiderlingEntity.class, getBoundingBox().inflate(20.0)).size();
 		for (int i = 0; i < 2 && nearby + i < BROOD_CAP; i++) {
-			CaveSpider spider = net.minecraft.world.entity.EntityType.CAVE_SPIDER.create(level);
-			if (spider != null) {
-				spider.moveTo(getX() + random.nextInt(7) - 3, getY(), getZ() + random.nextInt(7) - 3, random.nextFloat() * 360.0F, 0.0F);
-				spider.finalizeSpawn(level, level.getCurrentDifficultyAt(spider.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
-				spider.setTarget(getTarget());
-				level.addFreshEntity(spider);
-			}
+			MistSpiderlingEntity.hatch(level, getX() + random.nextInt(7) - 3, getY(), getZ() + random.nextInt(7) - 3, getTarget());
 		}
 	}
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.SPIDER_AMBIENT;
+		return ModSounds.MIST_WEAVER.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.SPIDER_HURT;
+		return ModSounds.MIST_WEAVER.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.SPIDER_DEATH;
+		return ModSounds.MIST_WEAVER.death().get();
 	}
 }

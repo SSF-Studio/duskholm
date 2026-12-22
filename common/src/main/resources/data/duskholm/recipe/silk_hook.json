@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSD",
+    " IS",
+    "I S"
+  ],
+  "key": {
+    "S": {
+      "item": "duskholm:mist_silk"
+    },
+    "I": {
+      "item": "duskholm:duskite_ingot"
+    },
+    "D": {
+      "item": "duskholm:dusk_shard"
+    }
+  },
+  "result": {
+    "id": "duskholm:silk_hook",
+    "count": 1
+  }
+}

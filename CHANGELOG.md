@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0
+
+- The Weaver's Lair: a web-covered ring of stone fangs in the Gloaming Grove and the Crystal Plain, with an open arena, its own loot, a Star Seal and a Mist Lure in the chest.
+- Silk Cocoons: break them for loot, but some of them hatch.
+- Mist Spiderlings, the brood of the Mist Weaver. They guard the lair, slow what they bite and replace the cave spiders in the boss fight.
+- Mist Silk, dropped only by the Mist Weaver, and the Silk Hook crafted from it: use it on a block up to 24 blocks away to pull yourself there, and sneak to let go.
+- Own sounds, with subtitles, for the Mist Weaver, the Crypt Custodian, the Dusk Ray, the Prism Beetle, the Marsh Wisp, the Lamp Snail and the Dusk Peddler.
+- Three new advancements, among them a challenge for defeating the four bosses. Twilight Cartographer now also asks for the seal of the Weaver's Lair.
+- New config keys silkHookRange, silkHookCooldownTicks and cocoonHatchChance.
+- The lair appears in newly generated chunks only.
+
 ## 1.6.0
 
 - The Mist Weaver: a second boss for after the Dusk Sovereign. It releases a darkening mist pulse, pulls its target in with a silk line, and below half health calls cave spiders.

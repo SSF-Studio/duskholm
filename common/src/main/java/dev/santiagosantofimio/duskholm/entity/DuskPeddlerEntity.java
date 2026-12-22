@@ -1,10 +1,10 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModItems;
 import java.util.Optional;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -107,21 +107,21 @@ public class DuskPeddlerEntity extends AbstractVillager {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return isTrading() ? SoundEvents.VILLAGER_TRADE : SoundEvents.VILLAGER_AMBIENT;
+		return ModSounds.DUSK_PEDDLER.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.VILLAGER_HURT;
+		return ModSounds.DUSK_PEDDLER.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.VILLAGER_DEATH;
+		return ModSounds.DUSK_PEDDLER.death().get();
 	}
 
 	@Override
 	protected SoundEvent getTradeUpdatedSound(boolean success) {
-		return success ? SoundEvents.VILLAGER_YES : SoundEvents.VILLAGER_NO;
+		return success ? ModSounds.DUSK_PEDDLER.ambient().get() : ModSounds.DUSK_PEDDLER.hurt().get();
 	}
 }
