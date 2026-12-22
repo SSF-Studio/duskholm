@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
 import dev.santiagosantofimio.duskholm.registry.ModEntities;
 import net.minecraft.core.particles.ParticleTypes;
@@ -164,16 +165,16 @@ public class CryptCustodianEntity extends Monster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.RAVAGER_AMBIENT;
+		return ModSounds.CRYPT_CUSTODIAN.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.IRON_GOLEM_HURT;
+		return ModSounds.CRYPT_CUSTODIAN.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.WITHER_DEATH;
+		return ModSounds.CRYPT_CUSTODIAN.death().get();
 	}
 }

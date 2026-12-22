@@ -135,6 +135,17 @@
           }
         ]
       }
+    },
+    "mist_lair": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "duskholm:star_seal",
+            "nbt": "{duskholm_seal:\"mist_lair\"}"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -170,6 +181,9 @@
     ],
     [
       "crypt"
+    ],
+    [
+      "mist_lair"
     ]
   ],
   "parent": "duskholm:seal_ruins",

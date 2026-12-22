@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.client.model;
 
+import net.minecraft.world.entity.Mob;
 import dev.santiagosantofimio.duskholm.entity.MistWeaverEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -14,7 +15,7 @@ import dev.santiagosantofimio.duskholm.client.model.Geometry.MeshDefinition;
 import dev.santiagosantofimio.duskholm.client.model.Geometry.PartDefinition;
 import net.minecraft.util.Mth;
 
-public final class MistWeaverModel extends EntityModel<MistWeaverEntity> {
+public final class MistWeaverModel<T extends Mob> extends EntityModel<T> {
 
 	private static final int LEGS = 8;
 
@@ -69,11 +70,12 @@ public final class MistWeaverModel extends EntityModel<MistWeaverEntity> {
 	}
 
 	@Override
-	public void setupAnim(MistWeaverEntity entity, float limbSwing, float limbAmount, float age, float headYaw, float headPitch) {
+	public void setupAnim(T entity, float limbSwing, float limbAmount, float age, float headYaw, float headPitch) {
+		boolean pulsing = entity instanceof MistWeaverEntity && ((MistWeaverEntity) entity).isPulsing();
 		head.yRot = headYaw * ((float) Math.PI / 180.0F) * 0.6F;
 		head.xRot = headPitch * ((float) Math.PI / 180.0F) * 0.6F;
-		body.y = 12.0F + Mth.sin(age * 0.08F) * 0.6F - (entity.isPulsing() ? 3.0F : 0.0F);
-		abdomen.xRot = entity.isPulsing() ? -0.5F : Mth.sin(age * 0.05F) * 0.04F;
+		body.y = 12.0F + Mth.sin(age * 0.08F) * 0.6F - (pulsing ? 3.0F : 0.0F);
+		abdomen.xRot = pulsing ? -0.5F : Mth.sin(age * 0.05F) * 0.04F;
 		for (int i = 0; i < LEGS; i++) {
 			boolean left = i % 2 == 0;
 			float side = left ? 1.0F : -1.0F;
@@ -82,7 +84,7 @@ public final class MistWeaverModel extends EntityModel<MistWeaverEntity> {
 			float phase = (row % 2 == 0 ^ left) ? 0.0F : 3.14F;
 			float lift = Mth.abs(Mth.cos(limbSwing * 0.6662F + phase)) * limbAmount * 0.7F;
 			float sweep = Mth.cos(limbSwing * 0.6662F * 2.0F + phase) * limbAmount * 0.4F;
-			legs[i].zRot = side * (0.55F - lift + (entity.isPulsing() ? 0.5F : 0.0F));
+			legs[i].zRot = side * (0.55F - lift + (pulsing ? 0.5F : 0.0F));
 			legs[i].yRot = sweep * side - spread;
 		}
 	}

@@ -1,7 +1,7 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -56,16 +56,16 @@ public class LampSnailEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.SLIME_SQUISH_SMALL;
+		return ModSounds.LAMP_SNAIL.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.TURTLE_HURT;
+		return ModSounds.LAMP_SNAIL.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.TURTLE_DEATH;
+		return ModSounds.LAMP_SNAIL.death().get();
 	}
 }

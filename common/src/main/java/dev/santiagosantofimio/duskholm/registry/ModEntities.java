@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.entity.MistSpiderlingEntity;
 import dev.santiagosantofimio.duskholm.entity.MistWeaverEntity;
 import dev.santiagosantofimio.duskholm.entity.DuskPeddlerEntity;
 import dev.santiagosantofimio.duskholm.entity.CryptCustodianEntity;
@@ -36,6 +37,7 @@ public final class ModEntities {
 	public static Supplier<EntityType<DuskRayEntity>> DUSK_RAY;
 	public static Supplier<EntityType<CryptCustodianEntity>> CRYPT_CUSTODIAN;
 	public static Supplier<EntityType<MistWeaverEntity>> MIST_WEAVER;
+	public static Supplier<EntityType<MistSpiderlingEntity>> MIST_SPIDERLING;
 	public static Supplier<EntityType<DuskPeddlerEntity>> DUSK_PEDDLER;
 	public static Supplier<EntityType<PrismBeetleEntity>> PRISM_BEETLE;
 	public static Supplier<EntityType<MarshWispEntity>> MARSH_WISP;
@@ -71,12 +73,16 @@ public final class ModEntities {
 		MIST_WEAVER = platform.registerEntityType("mist_weaver", () -> EntityType.Builder
 				.of(MistWeaverEntity::new, MobCategory.MONSTER).sized(2.2F, 1.4F).clientTrackingRange(12)
 				.build(DuskholmMod.id("mist_weaver").toString()));
+		MIST_SPIDERLING = platform.registerEntityType("mist_spiderling", () -> EntityType.Builder
+				.of(MistSpiderlingEntity::new, MobCategory.MONSTER).sized(0.8F, 0.55F).clientTrackingRange(8)
+				.build(DuskholmMod.id("mist_spiderling").toString()));
 		DUSK_PEDDLER = platform.registerEntityType("dusk_peddler", () -> EntityType.Builder
 				.of(DuskPeddlerEntity::new, MobCategory.CREATURE).sized(0.6F, 1.95F).clientTrackingRange(10)
 				.build(DuskholmMod.id("dusk_peddler").toString()));
 		platform.registerAttributes(DUSK_PEDDLER, DuskPeddlerEntity::createAttributes);
 		platform.registerAttributes(CRYPT_CUSTODIAN, CryptCustodianEntity::createAttributes);
 		platform.registerAttributes(MIST_WEAVER, MistWeaverEntity::createAttributes);
+		platform.registerAttributes(MIST_SPIDERLING, MistSpiderlingEntity::createAttributes);
 		platform.registerAttributes(MIRE_LURKER, MireLurkerEntity::createAttributes);
 		platform.registerAttributes(MIRE_MATRIARCH, MireMatriarchEntity::createAttributes);
 		DUSK_RAY = platform.registerEntityType("dusk_ray", () -> EntityType.Builder

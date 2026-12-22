@@ -164,5 +164,226 @@
         "pitch": 0.6
       }
     ]
+  },
+  "silk_hook": {
+    "subtitle": "subtitles.duskholm.silk_hook",
+    "sounds": [
+      {
+        "name": "duskholm:silk_hook"
+      }
+    ]
+  },
+  "weaver_pulse": {
+    "subtitle": "subtitles.duskholm.weaver_pulse",
+    "sounds": [
+      {
+        "name": "duskholm:weaver_pulse"
+      }
+    ]
+  },
+  "mist_weaver_ambient": {
+    "subtitle": "subtitles.duskholm.mist_weaver_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:mist_weaver_ambient"
+      }
+    ]
+  },
+  "mist_weaver_hurt": {
+    "subtitle": "subtitles.duskholm.mist_weaver_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:mist_weaver_hurt"
+      }
+    ]
+  },
+  "mist_weaver_death": {
+    "subtitle": "subtitles.duskholm.mist_weaver_death",
+    "sounds": [
+      {
+        "name": "duskholm:mist_weaver_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "mist_spiderling_ambient": {
+    "subtitle": "subtitles.duskholm.mist_spiderling_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:mist_weaver_ambient",
+        "pitch": 1.7,
+        "volume": 0.6
+      }
+    ]
+  },
+  "mist_spiderling_hurt": {
+    "subtitle": "subtitles.duskholm.mist_spiderling_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:mist_weaver_hurt",
+        "pitch": 1.7,
+        "volume": 0.6
+      }
+    ]
+  },
+  "mist_spiderling_death": {
+    "subtitle": "subtitles.duskholm.mist_spiderling_death",
+    "sounds": [
+      {
+        "name": "duskholm:mist_weaver_hurt",
+        "pitch": 1.2,
+        "volume": 0.6
+      }
+    ]
+  },
+  "crypt_custodian_ambient": {
+    "subtitle": "subtitles.duskholm.crypt_custodian_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:crypt_custodian_ambient"
+      }
+    ]
+  },
+  "crypt_custodian_hurt": {
+    "subtitle": "subtitles.duskholm.crypt_custodian_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:crypt_custodian_hurt"
+      }
+    ]
+  },
+  "crypt_custodian_death": {
+    "subtitle": "subtitles.duskholm.crypt_custodian_death",
+    "sounds": [
+      {
+        "name": "duskholm:crypt_custodian_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "dusk_ray_ambient": {
+    "subtitle": "subtitles.duskholm.dusk_ray_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:dusk_ray_ambient"
+      }
+    ]
+  },
+  "dusk_ray_hurt": {
+    "subtitle": "subtitles.duskholm.dusk_ray_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:dusk_ray_hurt"
+      }
+    ]
+  },
+  "dusk_ray_death": {
+    "subtitle": "subtitles.duskholm.dusk_ray_death",
+    "sounds": [
+      {
+        "name": "duskholm:dusk_ray_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "prism_beetle_ambient": {
+    "subtitle": "subtitles.duskholm.prism_beetle_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:prism_beetle_ambient"
+      }
+    ]
+  },
+  "prism_beetle_hurt": {
+    "subtitle": "subtitles.duskholm.prism_beetle_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:prism_beetle_hurt"
+      }
+    ]
+  },
+  "prism_beetle_death": {
+    "subtitle": "subtitles.duskholm.prism_beetle_death",
+    "sounds": [
+      {
+        "name": "duskholm:prism_beetle_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "marsh_wisp_ambient": {
+    "subtitle": "subtitles.duskholm.marsh_wisp_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:marsh_wisp_ambient"
+      }
+    ]
+  },
+  "marsh_wisp_hurt": {
+    "subtitle": "subtitles.duskholm.marsh_wisp_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:marsh_wisp_hurt"
+      }
+    ]
+  },
+  "marsh_wisp_death": {
+    "subtitle": "subtitles.duskholm.marsh_wisp_death",
+    "sounds": [
+      {
+        "name": "duskholm:marsh_wisp_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "lamp_snail_ambient": {
+    "subtitle": "subtitles.duskholm.lamp_snail_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:lamp_snail_ambient"
+      }
+    ]
+  },
+  "lamp_snail_hurt": {
+    "subtitle": "subtitles.duskholm.lamp_snail_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:lamp_snail_hurt"
+      }
+    ]
+  },
+  "lamp_snail_death": {
+    "subtitle": "subtitles.duskholm.lamp_snail_death",
+    "sounds": [
+      {
+        "name": "duskholm:lamp_snail_hurt",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "dusk_peddler_ambient": {
+    "subtitle": "subtitles.duskholm.dusk_peddler_ambient",
+    "sounds": [
+      {
+        "name": "duskholm:dusk_peddler_ambient"
+      }
+    ]
+  },
+  "dusk_peddler_hurt": {
+    "subtitle": "subtitles.duskholm.dusk_peddler_hurt",
+    "sounds": [
+      {
+        "name": "duskholm:dusk_peddler_hurt"
+      }
+    ]
+  },
+  "dusk_peddler_death": {
+    "subtitle": "subtitles.duskholm.dusk_peddler_death",
+    "sounds": [
+      {
+        "name": "duskholm:dusk_peddler_hurt",
+        "pitch": 0.6
+      }
+    ]
   }
 }

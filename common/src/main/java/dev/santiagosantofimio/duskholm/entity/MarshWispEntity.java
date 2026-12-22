@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.entity;
 
+import dev.santiagosantofimio.duskholm.registry.ModSounds;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -127,16 +128,16 @@ public class MarshWispEntity extends FlyingMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.NOTE_BLOCK_CHIME;
+		return ModSounds.MARSH_WISP.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.SOUL_ESCAPE;
+		return ModSounds.MARSH_WISP.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.SOUL_ESCAPE;
+		return ModSounds.MARSH_WISP.death().get();
 	}
 }

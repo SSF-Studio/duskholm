@@ -1,0 +1,10 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:mist_lair/main",
+    "max_slope": 8,
+    "spacing": 9,
+    "separation": 4,
+    "salt": 2718281
+  }
+}
