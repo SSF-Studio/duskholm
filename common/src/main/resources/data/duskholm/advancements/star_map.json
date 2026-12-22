@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "duskholm:telescope"
+    },
+    "title": {
+      "translate": "advancement.duskholm.star_map.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.star_map.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "duskholm:star_fragment"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "duskholm:duskwood_planks"
+    }
+  ],
+  "result": {
+    "item": "duskholm:duskwood_button"
+  }
+}
