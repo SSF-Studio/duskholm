@@ -4,10 +4,10 @@
   "version": "${version}",
   "name": "Duskholm",
   "description": "A twilight realm of floating islands, glowing flora and a boss.",
-  "authors": ["Santiago Santofimio"],
+  "authors": ["SSF Studio"],
   "contact": {
-    "sources": "https://github.com/santiagosantofimio/duskholm",
-    "issues": "https://github.com/santiagosantofimio/duskholm/issues"
+    "sources": "https://github.com/SSF-Studio/duskholm",
+    "issues": "https://github.com/SSF-Studio/duskholm/issues"
   },
   "license": "MIT",
   "icon": "assets/duskholm/icon.png",
