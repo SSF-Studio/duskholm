@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_stairs",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "duskholm:ghostwood_planks"
+    }
+  },
+  "result": {
+    "item": "duskholm:ghostwood_stairs",
+    "count": 4
+  }
+}

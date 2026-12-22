@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_pressure_plate",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "duskholm:duskwood_planks"
+    }
+  },
+  "result": {
+    "item": "duskholm:duskwood_pressure_plate"
+  }
+}
