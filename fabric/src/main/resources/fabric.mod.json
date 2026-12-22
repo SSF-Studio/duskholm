@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "Duskholm",
   "description": "Un reino crepuscular con islas flotantes, flora luminosa y un jefe.",
-  "authors": ["Santiago Santofimio"],
+  "authors": ["SSF Studio"],
   "license": "MIT",
   "icon": "assets/duskholm/icon.png",
   "environment": "*",
