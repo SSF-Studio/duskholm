@@ -1,0 +1,7 @@
+{
+  "type": "duskholm:template",
+  "config": {
+    "template": "duskholm:mist_lair/main",
+    "y_offset": -2
+  }
+}

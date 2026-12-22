@@ -94,17 +94,17 @@ public class DuskRayEntity extends FlyingMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return ModSounds.GLIMMERHEN.ambient().get();
+		return ModSounds.DUSK_RAY.ambient().get();
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return ModSounds.GLIMMERHEN.hurt().get();
+		return ModSounds.DUSK_RAY.hurt().get();
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return ModSounds.GLIMMERHEN.death().get();
+		return ModSounds.DUSK_RAY.death().get();
 	}
 
 	@Override

@@ -39,6 +39,7 @@ public class CustodianGameTests implements FabricGameTest {
 		custodian.setTarget(target);
 		float health = target.getMaxHealth();
 		helper.succeedWhen(() -> {
+			custodian.setTarget(target);
 			check(target.getHealth() < health, "the slam should hurt nearby creatures");
 			custodian.discard();
 			target.discard();
@@ -51,6 +52,7 @@ public class CustodianGameTests implements FabricGameTest {
 		Zombie target = victim(helper, 6, 4);
 		custodian.setTarget(target);
 		helper.succeedWhen(() -> {
+			custodian.setTarget(target);
 			check(custodian.isSlamming(), "waiting for the wind-up");
 			float before = custodian.getHealth();
 			custodian.invulnerableTime = 0;
@@ -69,6 +71,7 @@ public class CustodianGameTests implements FabricGameTest {
 		custodian.setTarget(target);
 		custodian.setHealth(custodian.getMaxHealth() * 0.4F);
 		helper.succeedWhen(() -> {
+			custodian.setTarget(target);
 			List<ShadeEntity> shades = helper.getLevel().getEntitiesOfClass(ShadeEntity.class,
 					custodian.getBoundingBox().inflate(12.0));
 			check(!shades.isEmpty(), "a hurt custodian should call shades");

@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.item.SilkHookItem;
 import dev.santiagosantofimio.duskholm.item.MistLureItem;
 import net.minecraft.world.item.ItemNameBlockItem;
 import dev.santiagosantofimio.duskholm.config.DuskholmConfig;
@@ -75,6 +76,10 @@ public final class ModItems {
 	public static Supplier<Item> VEIL_LANTERN;
 	public static Supplier<Item> MIST_LURE;
 	public static Supplier<Item> MIST_WEAVER_SPAWN_EGG;
+	public static Supplier<Item> MIST_SILK;
+	public static Supplier<Item> SILK_HOOK;
+	public static Supplier<Item> SILK_COCOON;
+	public static Supplier<Item> MIST_SPIDERLING_SPAWN_EGG;
 	public static Supplier<Item> CRYPT_SIGIL;
 	public static Supplier<Item> CRYPT_PLATE;
 	public static Supplier<Item> CRYPT_GATE;
@@ -217,6 +222,12 @@ public final class ModItems {
 		CRYPT_GATE = blockItem("crypt_gate", ModBlocks.CRYPT_GATE);
 		CRYPT_CUSTODIAN_SPAWN_EGG = egg("crypt_custodian_spawn_egg", ModEntities.CRYPT_CUSTODIAN, 0x2B2F44, 0x8EA8FF);
 		MIST_WEAVER_SPAWN_EGG = egg("mist_weaver_spawn_egg", ModEntities.MIST_WEAVER, 0x3A4A5E, 0xDDE8F5);
+		MIST_SILK = item("mist_silk",
+				() -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+		SILK_HOOK = item("silk_hook",
+				() -> new SilkHookItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+		SILK_COCOON = blockItem("silk_cocoon", ModBlocks.SILK_COCOON);
+		MIST_SPIDERLING_SPAWN_EGG = egg("mist_spiderling_spawn_egg", ModEntities.MIST_SPIDERLING, 0x5A6E88, 0x96D2FF);
 		MIST_GEYSER = blockItem("mist_geyser", ModBlocks.MIST_GEYSER);
 		GLOAM_TURF = blockItem("gloam_turf", ModBlocks.GLOAM_TURF);
 		GLOAM_GRASS = blockItem("gloam_grass", ModBlocks.GLOAM_GRASS);

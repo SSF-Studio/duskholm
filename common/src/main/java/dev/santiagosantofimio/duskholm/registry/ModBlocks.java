@@ -1,5 +1,6 @@
 package dev.santiagosantofimio.duskholm.registry;
 
+import dev.santiagosantofimio.duskholm.block.SilkCocoonBlock;
 import dev.santiagosantofimio.duskholm.block.DuskgrainCropBlock;
 import dev.santiagosantofimio.duskholm.block.StarrootCropBlock;
 import dev.santiagosantofimio.duskholm.block.CryptSigilBlock;
@@ -43,6 +44,7 @@ public final class ModBlocks {
 	public static Supplier<Block> CRYPT_SIGIL;
 	public static Supplier<Block> CRYPT_PLATE;
 	public static Supplier<Block> CRYPT_GATE;
+	public static Supplier<Block> SILK_COCOON;
 	public static Supplier<Block> STARROOT_CROP;
 	public static Supplier<Block> DUSKGRAIN_CROP;
 
@@ -133,6 +135,8 @@ public final class ModBlocks {
 				.strength(3.0F, 6.0F).sound(SoundType.DEEPSLATE_TILES).requiresCorrectToolForDrops()));
 		CRYPT_GATE = block("crypt_gate", () -> new Block(Properties.of(Material.STONE, MaterialColor.DEEPSLATE)
 				.strength(-1.0F, 3600000.0F).sound(SoundType.DEEPSLATE_BRICKS).lightLevel(state -> 5)));
+		SILK_COCOON = block("silk_cocoon", () -> new SilkCocoonBlock(Properties.of(Material.WOOL, MaterialColor.WOOL)
+				.strength(0.8F).sound(SoundType.WOOL).noOcclusion()));
 		STARROOT_CROP = block("starroot_crop", () -> new StarrootCropBlock(Properties.of(Material.PLANT, MaterialColor.COLOR_LIGHT_BLUE)
 				.noCollission().randomTicks().instabreak().sound(SoundType.CROP).lightLevel(state -> 4)));
 		DUSKGRAIN_CROP = block("duskgrain_crop", () -> new DuskgrainCropBlock(Properties.of(Material.PLANT, MaterialColor.COLOR_PURPLE)
