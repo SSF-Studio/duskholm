@@ -17,6 +17,7 @@ public final class DuskholmFabricClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		BlockRenderLayerMap.putBlock(ModBlocks.GLOW_BLOOM.get(), ChunkSectionLayer.CUTOUT);
+		BlockRenderLayerMap.putBlock(ModBlocks.STAR_LANTERN.get(), ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.STARROOT_CROP.get(), ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.DUSKGRAIN_CROP.get(), ChunkSectionLayer.CUTOUT);
 		BlockRenderLayerMap.putBlock(ModBlocks.DUSKWOOD_LEAVES.get(), ChunkSectionLayer.CUTOUT);

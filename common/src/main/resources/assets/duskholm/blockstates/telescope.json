@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "duskholm:block/telescope"
+    },
+    "facing=east": {
+      "model": "duskholm:block/telescope",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "duskholm:block/telescope",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "duskholm:block/telescope",
+      "y": 270
+    }
+  }
+}
