@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "duskholm:block/ghostwood_door_bottom",
+    "top": "duskholm:block/ghostwood_door_top"
+  }
+}

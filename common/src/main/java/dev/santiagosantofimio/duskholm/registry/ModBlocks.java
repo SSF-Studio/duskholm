@@ -13,11 +13,13 @@ import dev.santiagosantofimio.duskholm.block.GlowBloomBlock;
 import dev.santiagosantofimio.duskholm.block.MistGeyserBlock;
 import dev.santiagosantofimio.duskholm.block.CryptPlateBlock;
 import dev.santiagosantofimio.duskholm.block.CryptSigilBlock;
+import dev.santiagosantofimio.duskholm.block.TelescopeBlock;
 import java.util.function.Supplier;
 import net.minecraft.util.valueproviders.UniformInt;
 import dev.santiagosantofimio.duskholm.platform.Platforms;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -64,6 +66,11 @@ public final class ModBlocks {
 	public static Supplier<Block> SILK_COCOON;
 	public static Supplier<Block> STARROOT_CROP;
 	public static Supplier<Block> DUSKGRAIN_CROP;
+	public static Supplier<Block> GHOSTWOOD_PLANKS;
+	public static Supplier<Block> TELESCOPE;
+	public static Supplier<Block> STAR_LANTERN;
+	public static WoodSet DUSKWOOD;
+	public static WoodSet GHOSTWOOD;
 
 	private ModBlocks() {
 	}
@@ -147,6 +154,14 @@ public final class ModBlocks {
 				.noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY).lightLevel(state -> 4)));
 		DUSKGRAIN_CROP = block("duskgrain_crop", () -> new DuskgrainCropBlock(Properties.of().mapColor(MapColor.COLOR_PURPLE)
 				.noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)));
+		GHOSTWOOD_PLANKS = block("ghostwood_planks", () -> new Block(Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY)
+				.strength(2.0F, 3.0F).sound(SoundType.WOOD)));
+		TELESCOPE = block("telescope", () -> new TelescopeBlock(Properties.of().mapColor(MapColor.COLOR_PURPLE)
+				.strength(3.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+		STAR_LANTERN = block("star_lantern", () -> new LanternBlock(Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
+				.strength(3.5F).sound(SoundType.LANTERN).noOcclusion().lightLevel(state -> 15)));
+		DUSKWOOD = WoodSet.register("duskwood", MapColor.COLOR_BLUE, DUSKWOOD_PLANKS);
+		GHOSTWOOD = WoodSet.register("ghostwood", MapColor.COLOR_LIGHT_GRAY, GHOSTWOOD_PLANKS);
 		DUSKITE_BLOCK = block("duskite_block", () -> new Block(Properties.of()
 				.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(5.0F, 6.0F).sound(SoundType.METAL)
 				.requiresCorrectToolForDrops()));

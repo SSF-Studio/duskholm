@@ -11,6 +11,10 @@ public final class ModSounds {
 	public static Supplier<SoundEvent> GEYSER_BURST;
 	public static Supplier<SoundEvent> SILK_HOOK;
 	public static Supplier<SoundEvent> WEAVER_PULSE;
+	public static Supplier<SoundEvent> STAR_FALL;
+	public static Supplier<SoundEvent> STAR_IMPACT;
+	public static Supplier<SoundEvent> ECLIPSE_RISE;
+	public static Supplier<SoundEvent> TELESCOPE;
 	public static Voice GLOOMHORN;
 	public static Voice GLIMMERHEN;
 	public static Voice SHADE;
@@ -46,6 +50,10 @@ public final class ModSounds {
 		GEYSER_BURST = sound("geyser_burst");
 		SILK_HOOK = sound("silk_hook");
 		WEAVER_PULSE = sound("weaver_pulse");
+		STAR_FALL = sound("star_fall");
+		STAR_IMPACT = sound("star_impact");
+		ECLIPSE_RISE = sound("eclipse_rise");
+		TELESCOPE = sound("telescope");
 		GLOOMHORN = voice("gloomhorn");
 		GLIMMERHEN = voice("glimmerhen");
 		SHADE = voice("shade");

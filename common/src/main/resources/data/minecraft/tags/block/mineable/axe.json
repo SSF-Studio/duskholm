@@ -4,6 +4,23 @@
     "duskholm:duskwood_planks",
     "duskholm:glowcap_block",
     "duskholm:glowcap_stem",
-    "duskholm:ghostwood_log"
+    "duskholm:ghostwood_log",
+    "duskholm:ghostwood_planks",
+    "duskholm:duskwood_stairs",
+    "duskholm:duskwood_slab",
+    "duskholm:duskwood_fence",
+    "duskholm:duskwood_fence_gate",
+    "duskholm:duskwood_door",
+    "duskholm:duskwood_trapdoor",
+    "duskholm:duskwood_pressure_plate",
+    "duskholm:duskwood_button",
+    "duskholm:ghostwood_stairs",
+    "duskholm:ghostwood_slab",
+    "duskholm:ghostwood_fence",
+    "duskholm:ghostwood_fence_gate",
+    "duskholm:ghostwood_door",
+    "duskholm:ghostwood_trapdoor",
+    "duskholm:ghostwood_pressure_plate",
+    "duskholm:ghostwood_button"
   ]
 }

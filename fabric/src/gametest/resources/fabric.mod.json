@@ -8,7 +8,7 @@
     "fabric-gametest": [
       "dev.santiagosantofimio.duskholm.test.AltarGameTests",
       "dev.santiagosantofimio.duskholm.test.UpdateGameTests",
-      "dev.santiagosantofimio.duskholm.test.LairGameTests"
+      "dev.santiagosantofimio.duskholm.test.LairGameTests", "dev.santiagosantofimio.duskholm.test.SkyGameTests"
     ]
   },
   "depends": {
