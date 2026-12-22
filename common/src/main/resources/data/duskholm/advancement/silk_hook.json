@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "duskholm:silk_hook"
+    },
+    "title": {
+      "translate": "advancement.duskholm.silk_hook.title"
+    },
+    "description": {
+      "translate": "advancement.duskholm.silk_hook.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "duskholm:silk_hook"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "parent": "duskholm:mist_weaver"
+}

@@ -8,6 +8,8 @@ public final class ModSounds {
 
 	public static Supplier<SoundEvent> PILLAR_CHARGE;
 	public static Supplier<SoundEvent> ALTAR_TRAVEL;
+	public static Supplier<SoundEvent> SILK_HOOK;
+	public static Supplier<SoundEvent> WEAVER_PULSE;
 	public static Supplier<SoundEvent> GEYSER_BURST;
 	public static Voice GLOOMHORN;
 	public static Voice GLIMMERHEN;
@@ -15,6 +17,14 @@ public final class ModSounds {
 	public static Voice SOVEREIGN;
 	public static Voice MIRE_LURKER;
 	public static Voice MIRE_MATRIARCH;
+	public static Voice CRYPT_CUSTODIAN;
+	public static Voice MIST_WEAVER;
+	public static Voice MIST_SPIDERLING;
+	public static Voice DUSK_RAY;
+	public static Voice PRISM_BEETLE;
+	public static Voice MARSH_WISP;
+	public static Voice LAMP_SNAIL;
+	public static Voice DUSK_PEDDLER;
 
 	private ModSounds() {
 	}
@@ -33,6 +43,8 @@ public final class ModSounds {
 	public static void register() {
 		PILLAR_CHARGE = sound("pillar_charge");
 		ALTAR_TRAVEL = sound("altar_travel");
+		SILK_HOOK = sound("silk_hook");
+		WEAVER_PULSE = sound("weaver_pulse");
 		GEYSER_BURST = sound("geyser_burst");
 		GLOOMHORN = voice("gloomhorn");
 		GLIMMERHEN = voice("glimmerhen");
@@ -40,5 +52,13 @@ public final class ModSounds {
 		SOVEREIGN = voice("sovereign");
 		MIRE_LURKER = voice("mire_lurker");
 		MIRE_MATRIARCH = voice("mire_matriarch");
+		CRYPT_CUSTODIAN = voice("crypt_custodian");
+		MIST_WEAVER = voice("mist_weaver");
+		MIST_SPIDERLING = voice("mist_spiderling");
+		DUSK_RAY = voice("dusk_ray");
+		PRISM_BEETLE = voice("prism_beetle");
+		MARSH_WISP = voice("marsh_wisp");
+		LAMP_SNAIL = voice("lamp_snail");
+		DUSK_PEDDLER = voice("dusk_peddler");
 	}
 }
