@@ -12,6 +12,10 @@
 - New config keys for how often events come, how long they last and what they do. Set starfallWeight or eclipseWeight to 0 to turn that event off.
 - Observatories that were already generated have no Telescope. Craft one instead.
 
+## 1.7.1
+
+- Boss bars no longer fill the screen when you enter Duskholm. The bars of the Crypt Custodian, the Mire Matriarch, the Dusk Sovereign and the Mist Weaver now show only when the boss is close to you or while you are fighting it.
+
 ## 1.7.0
 
 - The Weaver's Lair: a web-covered ring of stone fangs in the Gloaming Grove and the Crystal Plain, with an open arena, its own loot, a Star Seal and a Mist Lure in the chest.
