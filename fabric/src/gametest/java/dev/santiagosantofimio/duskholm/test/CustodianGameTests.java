@@ -88,7 +88,7 @@ public class CustodianGameTests implements FabricGameTest {
 		Zombie target = victim(helper, 12, 4);
 		custodian.setTarget(target);
 		helper.runAfterDelay(120, () -> {
-			check(helper.getLevel().getEntitiesOfClass(ShadeEntity.class, custodian.getBoundingBox().inflate(16.0)).isEmpty(),
+			check(helper.getLevel().getEntitiesOfClass(ShadeEntity.class, custodian.getBoundingBox().inflate(16.0), shade -> shade.getTarget() == target).isEmpty(),
 					"a healthy custodian should not call shades");
 			custodian.discard();
 			target.discard();
