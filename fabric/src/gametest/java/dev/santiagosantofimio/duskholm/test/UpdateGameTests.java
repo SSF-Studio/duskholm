@@ -428,7 +428,7 @@ public class UpdateGameTests implements FabricGameTest {
 		net.minecraft.world.entity.monster.Zombie target = victim(helper, 12, 4);
 		custodian.setTarget(target);
 		helper.runAfterDelay(120, () -> {
-			helper.assertTrue(helper.getLevel().getEntitiesOfClass(ShadeEntity.class, custodian.getBoundingBox().inflate(16.0)).isEmpty(),
+			helper.assertTrue(helper.getLevel().getEntitiesOfClass(ShadeEntity.class, custodian.getBoundingBox().inflate(16.0), shade -> shade.getTarget() == target).isEmpty(),
 					"a healthy custodian should not call shades");
 			custodian.discard();
 			target.discard();

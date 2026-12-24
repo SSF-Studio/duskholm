@@ -42,6 +42,7 @@ public class MistWeaverEntity extends Monster {
 
 	private final ServerBossEvent bossEvent = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.WHITE,
 			BossEvent.BossBarOverlay.NOTCHED_12);
+	private final NearbyBossBar nearbyBar = new NearbyBossBar(this, bossEvent, BossBarRange.WEAVER);
 
 	private int mistCooldown = MIST_INTERVAL_TICKS;
 	private int mistWindup = -1;
@@ -88,13 +89,17 @@ public class MistWeaverEntity extends Monster {
 	@Override
 	public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
-		bossEvent.addPlayer(player);
+		nearbyBar.watch(player);
 	}
 
 	@Override
 	public void stopSeenByPlayer(ServerPlayer player) {
 		super.stopSeenByPlayer(player);
-		bossEvent.removePlayer(player);
+		nearbyBar.unwatch(player);
+	}
+
+	public boolean showsBossBarTo(ServerPlayer player) {
+		return bossEvent.getPlayers().contains(player);
 	}
 
 	@Override
@@ -107,6 +112,7 @@ public class MistWeaverEntity extends Monster {
 	protected void customServerAiStep() {
 		super.customServerAiStep();
 		bossEvent.setProgress(getHealth() / getMaxHealth());
+		nearbyBar.tick();
 		if (!(level() instanceof ServerLevel serverLevel) || getTarget() == null) {
 			return;
 		}
