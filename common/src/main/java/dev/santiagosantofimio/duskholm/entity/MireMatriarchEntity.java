@@ -41,6 +41,7 @@ public class MireMatriarchEntity extends Monster {
 
 	private final ServerBossEvent bossEvent = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.GREEN,
 			BossEvent.BossBarOverlay.PROGRESS);
+	private final NearbyBossBar nearbyBar = new NearbyBossBar(this, bossEvent, BossBarRange.MATRIARCH);
 	private int summonCooldown = 40;
 
 	public MireMatriarchEntity(EntityType<? extends MireMatriarchEntity> type, Level level) {
@@ -88,13 +89,17 @@ public class MireMatriarchEntity extends Monster {
 	@Override
 	public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
-		bossEvent.addPlayer(player);
+		nearbyBar.watch(player);
 	}
 
 	@Override
 	public void stopSeenByPlayer(ServerPlayer player) {
 		super.stopSeenByPlayer(player);
-		bossEvent.removePlayer(player);
+		nearbyBar.unwatch(player);
+	}
+
+	public boolean showsBossBarTo(ServerPlayer player) {
+		return bossEvent.getPlayers().contains(player);
 	}
 
 	@Override
@@ -108,6 +113,7 @@ public class MireMatriarchEntity extends Monster {
 		super.customServerAiStep(serverLevel);
 		lashTongue();
 		bossEvent.setProgress(getHealth() / getMaxHealth());
+		nearbyBar.tick();
 		if (getTarget() == null || getHealth() >= getMaxHealth() * 0.5F) {
 			return;
 		}
